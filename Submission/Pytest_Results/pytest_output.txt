@@ -1,0 +1,85 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/../.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 68 items
+
+tests/test_mocking.py::test_mock_get_ticket_success PASSED               [  1%]
+tests/test_mocking.py::test_mock_get_ticket_not_found PASSED             [  2%]
+tests/test_mocking.py::test_mock_post_ticket_created PASSED              [  4%]
+tests/test_mocking.py::test_mock_list_uses_cache_and_avoids_repository PASSED [  5%]
+tests/test_mocking.py::test_mock_exception_database_error_on_create PASSED [  7%]
+tests/test_mocking.py::test_mock_exception_database_error_on_retrieval PASSED [  8%]
+tests/test_mocking.py::test_mock_exception_unexpected_on_update PASSED   [ 10%]
+tests/test_mocking.py::test_mock_exception_unexpected_on_delete PASSED   [ 11%]
+tests/test_mocking.py::test_mock_exception_failed_update_does_not_invalidate_cache PASSED [ 13%]
+tests/test_mocking.py::test_mock_exception_repository_raises_arbitrary_error PASSED [ 14%]
+tests/test_mocking.py::test_mock_exception_db_session_dependency_fails PASSED [ 16%]
+tests/test_mocking.py::test_unexpected_exception_outside_endpoint_uses_global_handler PASSED [ 17%]
+tests/test_tickets.py::test_register_success_hides_password PASSED       [ 19%]
+tests/test_tickets.py::test_password_is_hashed_in_database PASSED        [ 20%]
+tests/test_tickets.py::test_register_invalid_payload_returns_422[payload0] PASSED [ 22%]
+tests/test_tickets.py::test_register_invalid_payload_returns_422[payload1] PASSED [ 23%]
+tests/test_tickets.py::test_register_invalid_payload_returns_422[payload2] PASSED [ 25%]
+tests/test_tickets.py::test_register_invalid_payload_returns_422[payload3] PASSED [ 26%]
+tests/test_tickets.py::test_register_invalid_payload_returns_422[payload4] PASSED [ 27%]
+tests/test_tickets.py::test_register_duplicate_email_returns_409 PASSED  [ 29%]
+tests/test_tickets.py::test_register_cannot_assign_admin_role PASSED     [ 30%]
+tests/test_tickets.py::test_login_success_creates_session PASSED         [ 32%]
+tests/test_tickets.py::test_login_failure_returns_401[asha@example.com-WrongPassword] PASSED [ 33%]
+tests/test_tickets.py::test_login_failure_returns_401[unknown@example.com-Support@123] PASSED [ 35%]
+tests/test_tickets.py::test_login_inactive_user_is_rejected PASSED       [ 36%]
+tests/test_tickets.py::test_protected_endpoint_without_login_returns_401 PASSED [ 38%]
+tests/test_tickets.py::test_logout_clears_session PASSED                 [ 39%]
+tests/test_tickets.py::test_create_ticket_uses_session_user_not_body PASSED [ 41%]
+tests/test_tickets.py::test_create_ticket_validation_errors[overrides0] PASSED [ 42%]
+tests/test_tickets.py::test_create_ticket_validation_errors[overrides1] PASSED [ 44%]
+tests/test_tickets.py::test_create_ticket_validation_errors[overrides2] PASSED [ 45%]
+tests/test_tickets.py::test_create_ticket_validation_errors[overrides3] PASSED [ 47%]
+tests/test_tickets.py::test_create_ticket_validation_errors[overrides4] PASSED [ 48%]
+tests/test_tickets.py::test_list_tickets_returns_only_own PASSED         [ 50%]
+tests/test_tickets.py::test_get_ticket_details PASSED                    [ 51%]
+tests/test_tickets.py::test_put_replaces_editable_fields PASSED          [ 52%]
+tests/test_tickets.py::test_put_requires_all_fields PASSED               [ 54%]
+tests/test_tickets.py::test_patch_updates_only_sent_fields PASSED        [ 55%]
+tests/test_tickets.py::test_patch_invalid_body_returns_422[body0] PASSED [ 57%]
+tests/test_tickets.py::test_patch_invalid_body_returns_422[body1] PASSED [ 58%]
+tests/test_tickets.py::test_patch_invalid_body_returns_422[body2] PASSED [ 60%]
+tests/test_tickets.py::test_user_cannot_change_status_via_patch PASSED   [ 61%]
+tests/test_tickets.py::test_delete_ticket PASSED                         [ 63%]
+tests/test_tickets.py::test_missing_ticket_returns_404[get-kwargs0] PASSED [ 64%]
+tests/test_tickets.py::test_missing_ticket_returns_404[put-kwargs1] PASSED [ 66%]
+tests/test_tickets.py::test_missing_ticket_returns_404[patch-kwargs2] PASSED [ 67%]
+tests/test_tickets.py::test_missing_ticket_returns_404[delete-kwargs3] PASSED [ 69%]
+tests/test_tickets.py::test_other_users_ticket_is_forbidden[get-kwargs0] PASSED [ 70%]
+tests/test_tickets.py::test_other_users_ticket_is_forbidden[put-kwargs1] PASSED [ 72%]
+tests/test_tickets.py::test_other_users_ticket_is_forbidden[patch-kwargs2] PASSED [ 73%]
+tests/test_tickets.py::test_other_users_ticket_is_forbidden[delete-kwargs3] PASSED [ 75%]
+tests/test_tickets.py::test_user_dashboard PASSED                        [ 76%]
+tests/test_tickets.py::test_normal_user_cannot_access_admin_endpoints PASSED [ 77%]
+tests/test_tickets.py::test_admin_endpoints_require_login PASSED         [ 79%]
+tests/test_tickets.py::test_admin_cannot_use_user_dashboard_or_create_tickets PASSED [ 80%]
+tests/test_tickets.py::test_admin_dashboard_users_and_tickets PASSED     [ 82%]
+tests/test_tickets.py::test_admin_updates_status_and_priority PASSED     [ 83%]
+tests/test_tickets.py::test_admin_patch_validation[body0] PASSED         [ 85%]
+tests/test_tickets.py::test_admin_patch_validation[body1] PASSED         [ 86%]
+tests/test_tickets.py::test_admin_patch_validation[body2] PASSED         [ 88%]
+tests/test_tickets.py::test_admin_can_view_and_delete_any_ticket PASSED  [ 89%]
+tests/test_tickets.py::test_admin_patch_missing_ticket_returns_404 PASSED [ 91%]
+tests/test_tickets.py::test_ticket_list_is_cached_and_invalidated PASSED [ 92%]
+tests/test_tickets.py::test_cache_is_per_user PASSED                     [ 94%]
+tests/test_tickets.py::test_admin_change_invalidates_owner_cache PASSED  [ 95%]
+tests/test_tickets.py::test_cache_entry_expires PASSED                   [ 97%]
+tests/test_tickets.py::test_logs_never_contain_passwords_or_hashes PASSED [ 98%]
+tests/test_tickets.py::test_password_hash_helper_uses_salt PASSED        [100%]
+
+=============================== warnings summary ===============================
+../.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 68 passed, 1 warning in 25.34s ========================

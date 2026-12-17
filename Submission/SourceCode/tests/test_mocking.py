@@ -1,0 +1,228 @@
+"""MagicMock tests: the ticket repository / DB session dependency is replaced via dependency_overrides."""
+import logging
+from datetime import datetime
+from unittest.mock import MagicMock
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.exc import OperationalError, SQLAlchemyError
+
+import cache
+from auth import get_current_user
+from database import get_db
+from main import app, get_ticket_repo
+from models import SupportTicket, User
+
+NOW = datetime(2026, 12, 16, 10, 30)
+PAYLOAD = {
+    "title": "Unable to access email",
+    "description": "The email application displays an access error.",
+    "category": "Technical",
+    "priority": "Medium",
+}
+
+
+def fake_ticket(ticket_id=1, user_id=1, **overrides):
+    ticket = MagicMock(spec=SupportTicket)
+    values = {
+        "id": ticket_id,
+        "title": PAYLOAD["title"],
+        "description": PAYLOAD["description"],
+        "category": "Technical",
+        "priority": "Medium",
+        "status": "Open",
+        "user_id": user_id,
+        "created_at": NOW,
+        "updated_at": NOW,
+        **overrides,
+    }
+    for name, value in values.items():
+        setattr(ticket, name, value)
+    return ticket
+
+
+def fake_user(role="user", user_id=1):
+    user = MagicMock(spec=User)
+    user.id = user_id
+    user.name = "Asha Rao"
+    user.role = role
+    return user
+
+
+@pytest.fixture(autouse=True)
+def reset(caplog):
+    caplog.set_level(logging.INFO, logger="support_tickets")
+    cache.clear_cache()
+    yield
+    app.dependency_overrides.clear()
+    cache.clear_cache()
+
+
+@pytest.fixture()
+def repo():
+    mock_repo = MagicMock(name="TicketRepository")
+    app.dependency_overrides[get_ticket_repo] = lambda: mock_repo
+    app.dependency_overrides[get_current_user] = lambda: fake_user()
+    return mock_repo
+
+
+@pytest.fixture()
+def client():
+    return TestClient(app, raise_server_exceptions=False)
+
+
+def error_logs(caplog, text):
+    return [r for r in caplog.records if r.levelname == "ERROR" and text in r.getMessage()]
+
+
+# ---------- Test 1-3: mocked GET / GET not found / POST ----------
+
+def test_mock_get_ticket_success(client, repo):
+    repo.get.return_value = fake_ticket(ticket_id=1)
+
+    response = client.get("/tickets/1")
+
+    assert response.status_code == 200
+    assert response.json()["id"] == 1
+    assert response.json()["title"] == PAYLOAD["title"]
+    assert response.json()["status"] == "Open"
+    repo.get.assert_called_once_with(1)
+
+
+def test_mock_get_ticket_not_found(client, repo, caplog):
+    repo.get.return_value = None
+
+    response = client.get("/tickets/42")
+
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Ticket not found"}
+    repo.get.assert_called_once_with(42)
+    assert any(r.levelname == "WARNING" and "Ticket not found" in r.getMessage() for r in caplog.records)
+
+
+def test_mock_post_ticket_created(client, repo):
+    repo.create.return_value = fake_ticket(ticket_id=7, user_id=1)
+
+    response = client.post("/tickets", json=PAYLOAD)
+
+    assert response.status_code == 201
+    assert response.json()["id"] == 7
+    assert response.json()["title"] == PAYLOAD["title"]
+    assert response.json()["user_id"] == 1
+    repo.create.assert_called_once_with(1, PAYLOAD)
+
+
+def test_mock_list_uses_cache_and_avoids_repository(client, repo):
+    repo.list_by_user.return_value = [fake_ticket()]
+
+    first = client.get("/tickets")
+    second = client.get("/tickets")
+
+    assert first.json() == second.json()
+    repo.list_by_user.assert_called_once_with(1)
+
+
+# ---------- Test 4 / E01-E06: mocked failures ----------
+
+def test_mock_exception_database_error_on_create(client, repo, caplog):
+    """E01"""
+    repo.create.side_effect = SQLAlchemyError("secret internal detail")
+
+    response = client.post("/tickets", json=PAYLOAD)
+
+    assert response.status_code == 500
+    assert response.json() == {"detail": "Database operation failed"}
+    assert "secret internal detail" not in response.text
+    assert error_logs(caplog, "Database operation failed")
+    repo.create.assert_called_once()
+
+
+def test_mock_exception_database_error_on_retrieval(client, repo, caplog):
+    """E02"""
+    repo.list_by_user.side_effect = SQLAlchemyError("boom")
+
+    response = client.get("/tickets")
+
+    assert response.status_code == 500
+    assert response.json() == {"detail": "Database operation failed"}
+    assert error_logs(caplog, "Database operation failed")
+
+
+def test_mock_exception_unexpected_on_update(client, repo, caplog):
+    """E03"""
+    repo.get.return_value = fake_ticket()
+    repo.update.side_effect = RuntimeError("unexpected failure")
+
+    response = client.put("/tickets/1", json=PAYLOAD)
+
+    assert response.status_code == 500
+    assert response.json() == {"detail": "An unexpected error occurred"}
+    assert "unexpected failure" not in response.text
+    assert error_logs(caplog, "Unexpected exception")
+
+
+def test_mock_exception_unexpected_on_delete(client, repo, caplog):
+    """E04"""
+    repo.get.return_value = fake_ticket()
+    repo.delete.side_effect = RuntimeError("unexpected failure")
+
+    response = client.delete("/tickets/1")
+
+    assert response.status_code == 500
+    assert response.json() == {"detail": "An unexpected error occurred"}
+    assert error_logs(caplog, "Unexpected exception")
+
+
+def test_mock_exception_failed_update_does_not_invalidate_cache(client, repo):
+    repo.list_by_user.return_value = [fake_ticket()]
+    client.get("/tickets")
+    repo.get.return_value = fake_ticket()
+    repo.update.side_effect = SQLAlchemyError("boom")
+
+    assert client.patch("/tickets/1", json={"priority": "High"}).status_code == 500
+    client.get("/tickets")
+
+    repo.list_by_user.assert_called_once()
+
+
+def test_mock_exception_repository_raises_arbitrary_error(client, repo, caplog):
+    """E05: the mocked dependency raises; the endpoint handles it safely."""
+    repo.get.side_effect = ValueError("mock failure")
+
+    response = client.get("/tickets/1")
+
+    assert response.status_code == 500
+    assert response.json() == {"detail": "An unexpected error occurred"}
+    assert error_logs(caplog, "Unexpected exception while retrieving ticket")
+    repo.get.assert_called_once_with(1)
+
+
+def test_mock_exception_db_session_dependency_fails(client, caplog):
+    """E06: the DB session dependency itself fails."""
+
+    def broken_db():
+        raise OperationalError("SELECT 1", {}, Exception("disk I/O error at /var/db"))
+        yield
+
+    app.dependency_overrides[get_db] = broken_db
+
+    response = client.get("/tickets")
+
+    assert response.status_code == 500
+    assert response.json() == {"detail": "Database operation failed"}
+    assert "disk I/O" not in response.text
+    assert error_logs(caplog, "Database operation failed")
+
+
+def test_unexpected_exception_outside_endpoint_uses_global_handler(client, caplog):
+    def broken_auth():
+        raise RuntimeError("auth backend down")
+
+    app.dependency_overrides[get_current_user] = broken_auth
+
+    response = client.get("/dashboard")
+
+    assert response.status_code == 500
+    assert response.json() == {"detail": "An unexpected error occurred"}
+    assert "auth backend down" not in response.text
+    assert error_logs(caplog, "Unexpected application exception")
