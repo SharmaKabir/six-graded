@@ -64,12 +64,12 @@ Swagger keeps the session cookie after `POST /login` (same origin), so protected
 Administrators cannot be created through `/register` (an unknown `role` field is rejected with 422). Create one with the seed script:
 
 ```bash
-ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='Admin@12345' python seed_admin.py
+ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='adminadmin' python seed_admin.py
 ```
 
 ## Normal user registration
 
-`POST /register` with `{"name": "Asha Rao", "email": "asha@example.com", "password": "Support@123"}` (password 8–72 chars), then `POST /login`.
+`POST /register` with `{"name": "Kabir Sharma", "email": "kabir@example.com", "password": "kabirkabir"}` (password 8–72 chars), then `POST /login`.
 
 ## Tests
 
