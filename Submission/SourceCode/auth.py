@@ -1,4 +1,5 @@
 import logging
+import os
 
 import bcrypt
 from fastapi import Depends, HTTPException, Request, status
@@ -10,10 +11,11 @@ from models import User
 logger = logging.getLogger("support_tickets")
 
 FORBIDDEN_DETAIL = "You do not have permission to access this resource"
+BCRYPT_ROUNDS = int(os.getenv("BCRYPT_ROUNDS", "12"))
 
 
 def hash_password(password: str) -> str:
-    return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+    return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt(rounds=BCRYPT_ROUNDS)).decode("utf-8")
 
 
 def verify_password(password: str, hashed: str) -> bool:

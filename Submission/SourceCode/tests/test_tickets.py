@@ -399,3 +399,63 @@ def test_logs_never_contain_passwords_or_hashes(user_client, caplog, session_fac
 
 def test_password_hash_helper_uses_salt():
     assert hash_password("Support@123") != hash_password("Support@123")
+
+
+# ---------- Edge cases ----------
+
+def test_duplicate_email_is_case_insensitive(client):
+    register(client, email="asha@example.com")
+    assert register(client, email="ASHA@Example.com").status_code == 409
+
+
+def test_login_email_is_case_insensitive(client):
+    register(client)
+    assert login(client, email="ASHA@EXAMPLE.COM").status_code == 200
+
+
+def test_login_with_malformed_email_returns_422(client):
+    assert login(client, email="not-an-email").status_code == 422
+
+
+def test_tampered_session_cookie_is_rejected(client):
+    client.cookies.set("session", "tampered.value.signature")
+    assert client.get("/tickets").status_code == 401
+
+
+def test_deactivated_user_loses_existing_session(user_client, session_factory):
+    from models import User
+
+    assert user_client.get("/tickets").status_code == 200
+    with session_factory() as db:
+        db.query(User).filter_by(email="asha@example.com").one().is_active = False
+        db.commit()
+    assert user_client.get("/tickets").status_code == 401
+
+
+def test_login_as_another_user_replaces_session(user_client, second_user_client):
+    create_ticket(user_client, title="Asha only")
+    login(user_client, email="ravi@example.com", password="Support@123")
+    assert user_client.get("/tickets").json() == []
+
+
+def test_ticket_title_is_trimmed_and_length_limited(user_client):
+    created = create_ticket(user_client, title="  Printer jam  ").json()
+    assert created["title"] == "Printer jam"
+    assert create_ticket(user_client, title="x" * 201).status_code == 422
+
+
+@pytest.mark.parametrize("ticket_id", [0, -1])
+def test_non_positive_ticket_ids_return_404(user_client, ticket_id):
+    assert user_client.get(f"/tickets/{ticket_id}").status_code == 404
+
+
+def test_non_numeric_ticket_id_returns_422(user_client):
+    assert user_client.get("/tickets/abc").status_code == 422
+
+
+def test_empty_ticket_list_for_new_user(user_client):
+    assert user_client.get("/tickets").json() == []
+
+
+def test_oversized_password_is_rejected(client):
+    assert register(client, password="p" * 73).status_code == 422

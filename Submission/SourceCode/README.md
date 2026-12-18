@@ -42,6 +42,7 @@ pip install -r requirements.txt
 | --- | --- | --- |
 | `SESSION_SECRET` | yes | Signs the session cookie. The app refuses to start without it. |
 | `DATABASE_URL` | no | Defaults to `sqlite:///support_tickets.db` next to the code. |
+| `BCRYPT_ROUNDS` | no | bcrypt cost factor, default `12` (tests use `4` for speed). |
 | `LOG_FILE` | no | Defaults to `logs/application.log`. |
 | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | only for `seed_admin.py` | Administrator credentials (password ≥ 8 chars). |
 
