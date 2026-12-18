@@ -4,6 +4,7 @@ from pathlib import Path
 
 # Must be set before the application modules are imported so tests never touch the real DB or log.
 _TMP = Path(tempfile.mkdtemp(prefix="tickets_tests_"))
+os.environ["BCRYPT_ROUNDS"] = "4"  # fast hashing; production default is 12
 os.environ["SESSION_SECRET"] = "test-only-session-secret"
 os.environ["DATABASE_URL"] = f"sqlite:///{_TMP / 'unused.db'}"
 os.environ["LOG_FILE"] = str(_TMP / "test_application.log")
