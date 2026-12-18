@@ -21,8 +21,11 @@ SupportTicketManagement/
 ├── seed_admin.py      # one-off administrator creation
 ├── tests/             # conftest.py, test_tickets.py, test_mocking.py
 ├── logs/              # application.log is written here
-└── requirements.txt
+├── requirements.txt
+└── Submission/        # Swagger screenshots, Pytest results, application log, scenario sheet
 ```
+
+Run all commands from the repository root (the folder containing `main.py`).
 
 ## Database relationship
 
