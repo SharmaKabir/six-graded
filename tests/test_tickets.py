@@ -459,3 +459,38 @@ def test_empty_ticket_list_for_new_user(user_client):
 
 def test_oversized_password_is_rejected(client):
     assert register(client, password="p" * 73).status_code == 422
+
+
+# ---------- Demo user seeding ----------
+
+def test_seed_demo_users_creates_working_accounts(client, session_factory):
+    import seed_demo_users
+
+    with session_factory() as db:
+        assert seed_demo_users.seed(db) == [
+            ("kabir@example.com", "created"),
+            ("admin@example.com", "created"),
+        ]
+
+    assert login(client, "kabir@example.com", "kabir").status_code == 200
+    assert client.get("/dashboard").status_code == 200
+    client.post("/logout")
+    assert login(client, "admin@example.com", "admin").status_code == 200
+    assert client.get("/admin/dashboard").status_code == 200
+
+
+def test_seed_demo_users_is_idempotent_and_resets_passwords(client, session_factory):
+    import seed_demo_users
+    from models import User
+
+    with session_factory() as db:
+        seed_demo_users.seed(db)
+        db.query(User).filter_by(email="kabir@example.com").one().password = hash_password("something-else")
+        db.commit()
+        assert seed_demo_users.seed(db) == [
+            ("kabir@example.com", "updated"),
+            ("admin@example.com", "updated"),
+        ]
+        assert db.query(User).count() == 2
+
+    assert login(client, "kabir@example.com", "kabir").status_code == 200
