@@ -146,74 +146,74 @@ def main():
         P, N = "Positive", "Negative"
 
         run("POST", "/register", body={**ASHA, "email": "asha.example.com"}, sid="N01", folder=N,
-            name="N01_InvalidEmail", expect=422, log_pattern=r"WARNING.*Invalid request data.*body\.email",
+            name="invalid_email", expect=422, log_pattern=r"WARNING.*Invalid request data.*body\.email",
             scenario="Register with invalid email")
         run("POST", "/register", body={"email": ASHA["email"], "password": ASHA["password"]}, sid="N03",
-            folder=N, name="N03_MissingFields", expect=422, log_pattern=r"WARNING.*Invalid request data.*body\.name",
+            folder=N, name="missing_fields", expect=422, log_pattern=r"WARNING.*Invalid request data.*body\.name",
             scenario="Register without mandatory fields")
         run("POST", "/register", body={**ASHA, "role": "admin"}, sid="N18", folder=N,
-            name="N18_AdminRoleRejected", expect=422, log_pattern=r"WARNING.*Invalid request data.*body\.role",
+            name="admin_role_rejected", expect=422, log_pattern=r"WARNING.*Invalid request data.*body\.role",
             scenario="Public registration attempts to assign admin role")
-        run("POST", "/register", body=ASHA, sid="P01", folder=P, name="P01_Register", expect=201,
+        run("POST", "/register", body=ASHA, sid="P01", folder=P, name="register_user", expect=201,
             log_pattern=r"INFO.*New user registered", scenario="Register a new normal user")
-        run("POST", "/register", body=ASHA, sid="N02", folder=N, name="N02_DuplicateEmail", expect=409,
+        run("POST", "/register", body=ASHA, sid="N02", folder=N, name="duplicate_email", expect=409,
             log_pattern=r"WARNING.*email already registered", scenario="Register with duplicate email")
 
         run("POST", "/login", body={"email": ASHA["email"], "password": "WrongPassword"}, sid="N04", folder=N,
-            name="N04_WrongPassword", expect=401, log_pattern=r"WARNING.*Invalid login credentials",
+            name="wrong_password", expect=401, log_pattern=r"WARNING.*Invalid login credentials",
             scenario="Login with incorrect password")
         run("POST", "/login", body={"email": "unknown@example.com", "password": "Support@123"}, sid="N05",
-            folder=N, name="N05_UnknownEmail", expect=401, log_pattern=r"WARNING.*Invalid login credentials",
+            folder=N, name="unknown_email", expect=401, log_pattern=r"WARNING.*Invalid login credentials",
             scenario="Login with unregistered email")
-        run("GET", "/dashboard", sid="N06", folder=N, name="N06_DashboardWithoutLogin", expect=401,
+        run("GET", "/dashboard", sid="N06", folder=N, name="dashboard_without_login", expect=401,
             log_pattern=r"WARNING.*Unauthorized access attempt.*GET /dashboard",
             scenario="Access dashboard without login")
 
         run("POST", "/login", body={"email": ASHA["email"], "password": ASHA["password"]}, sid="P02", folder=P,
-            name="P02_Login", expect=200, log_pattern=r"INFO.*User logged in successfully.*role=user",
+            name="login", expect=200, log_pattern=r"INFO.*User logged in successfully.*role=user",
             scenario="Login using valid credentials")
-        run("GET", "/dashboard", sid="P03", folder=P, name="P03_UserDashboard", expect=200,
+        run("GET", "/dashboard", sid="P03", folder=P, name="user_dashboard", expect=200,
             log_pattern=r"INFO.*User dashboard accessed", scenario="Access user dashboard")
 
         run("POST", "/tickets", body={k: v for k, v in TICKET.items() if k != "title"}, sid="N09", folder=N,
-            name="N09_MissingTitle", expect=422, log_pattern=r"WARNING.*Invalid request data.*body\.title",
+            name="missing_title", expect=422, log_pattern=r"WARNING.*Invalid request data.*body\.title",
             scenario="Create ticket with missing title")
         run("POST", "/tickets", body={**TICKET, "description": ""}, sid="N10", folder=N,
-            name="N10_EmptyDescription", expect=422, log_pattern=r"WARNING.*Invalid request data.*body\.description",
+            name="empty_description", expect=422, log_pattern=r"WARNING.*Invalid request data.*body\.description",
             scenario="Create ticket with empty description")
         run("POST", "/tickets", body={**TICKET, "priority": "Urgent"}, sid="N11", folder=N,
-            name="N11_InvalidPriority", expect=422, log_pattern=r"WARNING.*Invalid request data.*body\.priority",
+            name="invalid_priority", expect=422, log_pattern=r"WARNING.*Invalid request data.*body\.priority",
             scenario="Create ticket with invalid priority")
 
-        run("POST", "/tickets", body=TICKET, sid="P04", folder=P, name="P04_CreateTicket", expect=201,
+        run("POST", "/tickets", body=TICKET, sid="P04", folder=P, name="create_ticket", expect=201,
             log_pattern=r"INFO.*Ticket created successfully", scenario="Create a support ticket")
         run("POST", "/tickets", body={**TICKET, "title": "Invoice question", "category": "Billing",
                                       "description": "Please explain the invoice.", "priority": "Low"},
             sid=None, expect=201, log_pattern=r"INFO.*Ticket created successfully",
             scenario="Second ticket (setup)")
-        run("GET", "/tickets", sid="P05", folder=P, name="P05_GetMyTickets", expect=200,
+        run("GET", "/tickets", sid="P05", folder=P, name="get_my_tickets", expect=200,
             log_pattern=r"INFO.*Tickets retrieved", scenario="Retrieve all personal tickets")
         run("GET", "/tickets", sid=None, expect=200, log_pattern=r"INFO.*Tickets retrieved \(cache hit\)",
             scenario="Second GET /tickets (cache hit)")
-        run("GET", "/tickets/{ticket_id}", path_param=1, sid="P06", folder=P, name="P06_GetTicket", expect=200,
+        run("GET", "/tickets/{ticket_id}", path_param=1, sid="P06", folder=P, name="get_ticket", expect=200,
             log_pattern=r"INFO.*Ticket retrieved", scenario="Retrieve individual ticket")
         run("PUT", "/tickets/{ticket_id}", path_param=1,
             body={**TICKET, "description": "The issue still occurs after restarting.", "priority": "High"},
-            sid="P07", folder=P, name="P07_PutTicket", expect=200,
+            sid="P07", folder=P, name="put_update_ticket", expect=200,
             log_pattern=r"INFO.*Ticket updated successfully", scenario="Update ticket using PUT")
         run("PATCH", "/tickets/{ticket_id}", path_param=1, body={"priority": "Low"}, sid="P08", folder=P,
-            name="P08_PatchTicket", expect=200, log_pattern=r"INFO.*Ticket updated successfully",
+            name="patch_update_ticket", expect=200, log_pattern=r"INFO.*Ticket updated successfully",
             scenario="Partially update ticket using PATCH")
         run("PUT", "/tickets/{ticket_id}", path_param=1, body={**TICKET, "category": "Accounts"}, sid="N15",
-            folder=N, name="N15_InvalidCategory", expect=422,
+            folder=N, name="invalid_category", expect=422,
             log_pattern=r"WARNING.*Invalid request data.*body\.category", scenario="Update ticket with invalid category")
-        run("GET", "/tickets/{ticket_id}", path_param=9999, sid="N12", folder=N, name="N12_GetMissingTicket",
+        run("GET", "/tickets/{ticket_id}", path_param=9999, sid="N12", folder=N, name="get_missing_ticket",
             expect=404, log_pattern=r"WARNING.*Ticket not found.*GET /tickets/9999",
             scenario="Retrieve a non-existing ticket")
         run("PUT", "/tickets/{ticket_id}", path_param=9999, body=TICKET, sid="N13", folder=N,
-            name="N13_UpdateMissingTicket", expect=404, log_pattern=r"WARNING.*Ticket not found.*PUT /tickets/9999",
+            name="update_missing_ticket", expect=404, log_pattern=r"WARNING.*Ticket not found.*PUT /tickets/9999",
             scenario="Update a non-existing ticket")
-        run("DELETE", "/tickets/{ticket_id}", path_param=9999, sid="N14", folder=N, name="N14_DeleteMissingTicket",
+        run("DELETE", "/tickets/{ticket_id}", path_param=9999, sid="N14", folder=N, name="delete_missing_ticket",
             expect=404, log_pattern=r"WARNING.*Ticket not found.*DELETE /tickets/9999",
             scenario="Delete a non-existing ticket")
 
@@ -225,14 +225,14 @@ def main():
             log_pattern=r"INFO.*User logged in successfully", scenario="Login second user (setup)")
         run("POST", "/tickets", body={**TICKET, "title": "VPN not connecting"}, sid=None, expect=201,
             log_pattern=r"INFO.*Ticket created successfully", scenario="Second user ticket (setup)")
-        run("GET", "/tickets/{ticket_id}", path_param=2, sid="N08", folder=N, name="N08_AnotherUsersTicket",
+        run("GET", "/tickets/{ticket_id}", path_param=2, sid="N08", folder=N, name="another_users_ticket",
             expect=403, log_pattern=r"WARNING.*Forbidden access.*GET /tickets/2",
             scenario="Access another user's ticket (403 policy)")
-        run("GET", "/admin/dashboard", sid="N07", folder=N, name="N07_AdminDashboardAsUser", expect=403,
+        run("GET", "/admin/dashboard", sid="N07", folder=N, name="admin_dashboard_as_user", expect=403,
             log_pattern=r"WARNING.*Forbidden access.*GET /admin/dashboard",
             scenario="Access admin dashboard as normal user")
         run("PATCH", "/admin/tickets/{ticket_id}", path_param=2, body={"status": "Closed"}, sid="N17", folder=N,
-            name="N17_AdminTicketUpdateAsUser", expect=403,
+            name="admin_ticket_update_as_user", expect=403,
             log_pattern=r"WARNING.*Forbidden access.*PATCH /admin/tickets/2",
             scenario="Normal user attempts administrator ticket update")
         run("POST", "/logout", sid=None, expect=200, log_pattern=r"INFO.*User logged out",
@@ -240,46 +240,46 @@ def main():
 
         run("POST", "/login", body={"email": ASHA["email"], "password": ASHA["password"]}, sid=None, expect=200,
             log_pattern=r"INFO.*User logged in successfully", scenario="Login asha again (setup)")
-        run("DELETE", "/tickets/{ticket_id}", path_param=1, sid="P09", folder=P, name="P09_DeleteOwnTicket",
+        run("DELETE", "/tickets/{ticket_id}", path_param=1, sid="P09", folder=P, name="delete_own_ticket",
             expect=200, log_pattern=r"INFO.*Ticket deleted", scenario="Delete own ticket")
-        run("POST", "/logout", sid="P10", folder=P, name="P10_Logout", expect=200,
+        run("POST", "/logout", sid="P10", folder=P, name="logout", expect=200,
             log_pattern=r"INFO.*User logged out", scenario="Logout")
-        run("GET", "/tickets", sid="N16", folder=N, name="N16_AccessAfterLogout", expect=401,
+        run("GET", "/tickets", sid="N16", folder=N, name="access_after_logout", expect=401,
             log_pattern=r"WARNING.*Unauthorized access attempt.*GET /tickets",
             scenario="Access protected endpoint after logout")
 
         run("POST", "/login", body={"email": "admin@example.com", "password": "Admin@12345"}, sid="P11",
-            folder=P, name="P11_AdminLogin", expect=200, log_pattern=r"INFO.*User logged in successfully.*role=admin",
+            folder=P, name="admin_login", expect=200, log_pattern=r"INFO.*User logged in successfully.*role=admin",
             scenario="Administrator login")
-        run("GET", "/admin/dashboard", sid="P12", folder=P, name="P12_AdminDashboard", expect=200,
+        run("GET", "/admin/dashboard", sid="P12", folder=P, name="admin_dashboard", expect=200,
             log_pattern=r"INFO.*Admin dashboard accessed", scenario="Access admin dashboard")
-        run("GET", "/admin/users", sid="P13", folder=P, name="P13_AdminUsers", expect=200,
+        run("GET", "/admin/users", sid="P13", folder=P, name="admin_list_users", expect=200,
             log_pattern=r"INFO.*Admin retrieved users", scenario="Retrieve all registered users")
-        run("GET", "/admin/tickets", sid="P14", folder=P, name="P14_AdminTickets", expect=200,
+        run("GET", "/admin/tickets", sid="P14", folder=P, name="admin_list_tickets", expect=200,
             log_pattern=r"INFO.*Admin retrieved all tickets", scenario="Retrieve all tickets")
         run("PATCH", "/admin/tickets/{ticket_id}", path_param=2, body={"status": "In Progress"}, sid="P15",
-            folder=P, name="P15_AdminUpdateStatus", expect=200,
+            folder=P, name="admin_update_status", expect=200,
             log_pattern=r"INFO.*Administrator updated ticket.*status", scenario="Administrator updates ticket status")
         run("PATCH", "/admin/tickets/{ticket_id}", path_param=2, body={"priority": "High"}, sid="P16",
-            folder=P, name="P16_AdminUpdatePriority", expect=200,
+            folder=P, name="admin_update_priority", expect=200,
             log_pattern=r"INFO.*Administrator updated ticket.*priority", scenario="Administrator updates priority")
-        run("DELETE", "/tickets/{ticket_id}", path_param=3, sid="P17", folder=P, name="P17_AdminDeleteTicket",
+        run("DELETE", "/tickets/{ticket_id}", path_param=3, sid="P17", folder=P, name="admin_delete_ticket",
             expect=200, log_pattern=r"INFO.*Ticket deleted", scenario="Administrator deletes ticket")
         run("POST", "/logout", sid=None, expect=200,
             log_pattern=r"INFO.*User logged out", scenario="Admin logout (setup)")
 
         faults = [
-            ("E01", "POST", "/tickets", None, TICKET, "E01_DatabaseFailure",
+            ("E01", "POST", "/tickets", None, TICKET, "database_failure",
              r"ERROR.*Database operation failed while creating ticket", "Database operation fails during ticket creation"),
-            ("E02", "GET", "/tickets", None, None, "E02_RetrievalFailure",
+            ("E02", "GET", "/tickets", None, None, "retrieval_failure",
              r"ERROR.*Database operation failed while retrieving tickets", "Database operation fails during ticket retrieval"),
-            ("E03", "PUT", "/tickets/{ticket_id}", 2, TICKET, "E03_UpdateException",
+            ("E03", "PUT", "/tickets/{ticket_id}", 2, TICKET, "update_exception",
              r"ERROR.*Unexpected exception while updating ticket", "Unexpected exception during ticket update"),
-            ("E04", "DELETE", "/tickets/{ticket_id}", 2, None, "E04_DeleteException",
+            ("E04", "DELETE", "/tickets/{ticket_id}", 2, None, "delete_exception",
              r"ERROR.*Unexpected exception while deleting ticket", "Unexpected exception during ticket deletion"),
-            ("E05", "GET", "/tickets/{ticket_id}", 2, None, "E05_MockedDependencyException",
+            ("E05", "GET", "/tickets/{ticket_id}", 2, None, "mocked_dependency_exception",
              r"ERROR.*Unexpected exception while retrieving ticket", "Mocked dependency raises an exception"),
-            ("E06", "GET", "/dashboard", None, None, "E06_DatabaseSessionFailure",
+            ("E06", "GET", "/dashboard", None, None, "database_session_failure",
              r"ERROR.*Database operation failed: GET /dashboard", "Database session or dependency fails"),
         ]
         for sid, method, path, pp, body, name, pattern, desc in faults:
