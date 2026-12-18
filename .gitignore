@@ -4,3 +4,4 @@ __pycache__/
 *.db
 .DS_Store
 Submission/server_stdout.txt
+SupportTicketManagement/logs/*.log
