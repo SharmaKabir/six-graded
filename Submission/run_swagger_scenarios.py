@@ -10,19 +10,19 @@ import os
 import re
 import secrets
 import subprocess
+import sys
 import time
 import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parent.parent
-APP = ROOT / "SupportTicketManagement"
 OUT = Path(__file__).resolve().parent
+APP = OUT.parent
 SHOTS = OUT / "Swagger_Screenshots"
 LOG = APP / "logs" / "application.log"
 DB = APP / "support_tickets.db"
-PY = ROOT / ".venv" / "bin" / "python"
+PY = sys.executable
 DOCS = "http://127.0.0.1:8000/docs"
 
 ENV = {
