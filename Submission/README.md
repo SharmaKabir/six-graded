@@ -45,6 +45,7 @@ pip install -r requirements.txt
 | --- | --- | --- |
 | `SESSION_SECRET` | yes | Signs the session cookie. The app refuses to start without it. |
 | `DATABASE_URL` | no | Defaults to `sqlite:///support_tickets.db` next to the code. |
+| `BCRYPT_ROUNDS` | no | bcrypt cost factor, default `12` (tests use `4` for speed). |
 | `LOG_FILE` | no | Defaults to `logs/application.log`. |
 | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | only for `seed_admin.py` | Administrator credentials (password ≥ 8 chars). |
 
@@ -70,6 +71,21 @@ Administrators cannot be created through `/register` (an unknown `role` field is
 ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='adminadmin' python seed_admin.py
 ```
 
+### Demo accounts (optional)
+
+For quick manual testing, `seed_demo_users.py` loads two ready-made accounts. It can be re-run at any time; existing accounts get their password reset.
+
+```bash
+python seed_demo_users.py
+```
+
+| Role | Email | Password |
+| --- | --- | --- |
+| user | `kabir@example.com` | `kabir` |
+| admin | `admin@example.com` | `admin` |
+
+These passwords are intentionally short (the seed script bypasses the 8-character rule of `/register`). Use them for local demos only.
+
 ## Normal user registration
 
 `POST /register` with `{"name": "Kabir Sharma", "email": "kabir@example.com", "password": "kabirkabir"}` (password 8–72 chars), then `POST /login`.
@@ -81,6 +97,16 @@ pytest -v
 ```
 
 Tests use an in-memory SQLite database and write logs to a temporary file, so the real database and `logs/application.log` are untouched. `tests/test_tickets.py` covers the API scenarios (P/N), caching and log hygiene; `tests/test_mocking.py` replaces the ticket repository (`get_ticket_repo`), the authenticated user (`get_current_user`) and the DB session (`get_db`) with `MagicMock`s through `app.dependency_overrides` and covers mocked GET, 404, POST and the exception scenarios E01–E06.
+
+## Regenerating the submission evidence
+
+```bash
+pip install playwright && playwright install chromium
+python Submission/run_swagger_scenarios.py   # executes P/N/E scenarios in Swagger UI; recreates the DB and log
+python Submission/build_evidence.py          # pytest output + screenshot, verification sheet, log and source copy
+```
+
+Port 8000 must be free. The runner drives a real browser against the running app and records, for each scenario, the log line the app wrote.
 
 ## Exception scenarios (E01-E06) through Swagger
 
