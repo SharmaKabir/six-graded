@@ -270,15 +270,15 @@ def main():
 
         faults = [
             ("E01", "POST", "/tickets", None, TICKET, "database_failure",
-             r"ERROR.*Database operation failed while creating ticket", "Database operation fails during ticket creation"),
+             r"ERROR.*Database operation failed: POST /tickets", "Database operation fails during ticket creation"),
             ("E02", "GET", "/tickets", None, None, "retrieval_failure",
-             r"ERROR.*Database operation failed while retrieving tickets", "Database operation fails during ticket retrieval"),
+             r"ERROR.*Database operation failed: GET /tickets", "Database operation fails during ticket retrieval"),
             ("E03", "PUT", "/tickets/{ticket_id}", 2, TICKET, "update_exception",
-             r"ERROR.*Unexpected exception while updating ticket", "Unexpected exception during ticket update"),
+             r"ERROR.*Unexpected application exception: PUT /tickets/2", "Unexpected exception during ticket update"),
             ("E04", "DELETE", "/tickets/{ticket_id}", 2, None, "delete_exception",
-             r"ERROR.*Unexpected exception while deleting ticket", "Unexpected exception during ticket deletion"),
+             r"ERROR.*Unexpected application exception: DELETE /tickets/2", "Unexpected exception during ticket deletion"),
             ("E05", "GET", "/tickets/{ticket_id}", 2, None, "mocked_dependency_exception",
-             r"ERROR.*Unexpected exception while retrieving ticket", "Mocked dependency raises an exception"),
+             r"ERROR.*Unexpected application exception: GET /tickets/2", "Mocked dependency raises an exception"),
             ("E06", "GET", "/dashboard", None, None, "database_session_failure",
              r"ERROR.*Database operation failed: GET /dashboard", "Database session or dependency fails"),
         ]
