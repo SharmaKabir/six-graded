@@ -37,52 +37,53 @@ def count_users(db: Session) -> int:
 
 # ---------- Tickets ----------
 
-class TicketRepository:
-    """Ticket data access; injected into endpoints so it can be replaced in tests."""
+def create_ticket(db: Session, user_id: int, values: dict) -> SupportTicket:
+    ticket = SupportTicket(user_id=user_id, status="Open", **values)
+    db.add(ticket)
+    _commit(db)
+    db.refresh(ticket)
+    return ticket
 
-    def __init__(self, db: Session):
-        self.db = db
 
-    def create(self, user_id: int, values: dict) -> SupportTicket:
-        ticket = SupportTicket(user_id=user_id, status="Open", **values)
-        self.db.add(ticket)
-        _commit(self.db)
-        self.db.refresh(ticket)
-        return ticket
+def get_ticket(db: Session, ticket_id: int) -> SupportTicket | None:
+    return db.get(SupportTicket, ticket_id)
 
-    def get(self, ticket_id: int) -> SupportTicket | None:
-        return self.db.get(SupportTicket, ticket_id)
 
-    def list_by_user(self, user_id: int) -> list[SupportTicket]:
-        stmt = select(SupportTicket).where(SupportTicket.user_id == user_id).order_by(SupportTicket.id)
-        return list(self.db.scalars(stmt))
+def list_tickets_by_user(db: Session, user_id: int) -> list[SupportTicket]:
+    stmt = select(SupportTicket).where(SupportTicket.user_id == user_id).order_by(SupportTicket.id)
+    return list(db.scalars(stmt))
 
-    def list_all(self) -> list[SupportTicket]:
-        stmt = select(SupportTicket).options(joinedload(SupportTicket.owner)).order_by(SupportTicket.id)
-        return list(self.db.scalars(stmt))
 
-    def recent_by_user(self, user_id: int, limit: int = 5) -> list[SupportTicket]:
-        stmt = (
-            select(SupportTicket)
-            .where(SupportTicket.user_id == user_id)
-            .order_by(SupportTicket.created_at.desc(), SupportTicket.id.desc())
-            .limit(limit)
-        )
-        return list(self.db.scalars(stmt))
+def list_all_tickets(db: Session) -> list[SupportTicket]:
+    stmt = select(SupportTicket).options(joinedload(SupportTicket.owner)).order_by(SupportTicket.id)
+    return list(db.scalars(stmt))
 
-    def update(self, ticket: SupportTicket, values: dict) -> SupportTicket:
-        for field, value in values.items():
-            setattr(ticket, field, value)
-        _commit(self.db)
-        self.db.refresh(ticket)
-        return ticket
 
-    def delete(self, ticket: SupportTicket) -> None:
-        self.db.delete(ticket)
-        _commit(self.db)
+def recent_tickets_by_user(db: Session, user_id: int, limit: int = 5) -> list[SupportTicket]:
+    stmt = (
+        select(SupportTicket)
+        .where(SupportTicket.user_id == user_id)
+        .order_by(SupportTicket.created_at.desc(), SupportTicket.id.desc())
+        .limit(limit)
+    )
+    return list(db.scalars(stmt))
 
-    def status_counts(self, user_id: int | None = None) -> dict[str, int]:
-        stmt = select(SupportTicket.status, func.count(SupportTicket.id)).group_by(SupportTicket.status)
-        if user_id is not None:
-            stmt = stmt.where(SupportTicket.user_id == user_id)
-        return {status: count for status, count in self.db.execute(stmt)}
+
+def update_ticket(db: Session, ticket: SupportTicket, values: dict) -> SupportTicket:
+    for field, value in values.items():
+        setattr(ticket, field, value)
+    _commit(db)
+    db.refresh(ticket)
+    return ticket
+
+
+def delete_ticket(db: Session, ticket: SupportTicket) -> None:
+    db.delete(ticket)
+    _commit(db)
+
+
+def ticket_status_counts(db: Session, user_id: int | None = None) -> dict[str, int]:
+    stmt = select(SupportTicket.status, func.count(SupportTicket.id)).group_by(SupportTicket.status)
+    if user_id is not None:
+        stmt = stmt.where(SupportTicket.user_id == user_id)
+    return {status: count for status, count in db.execute(stmt)}

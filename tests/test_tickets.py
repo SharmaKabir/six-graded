@@ -335,13 +335,13 @@ def test_ticket_list_is_cached_and_invalidated(user_client, monkeypatch):
     import crud
 
     calls = []
-    original = crud.TicketRepository.list_by_user
+    original = crud.list_tickets_by_user
 
-    def counting(self, user_id):
+    def counting(db, user_id):
         calls.append(user_id)
-        return original(self, user_id)
+        return original(db, user_id)
 
-    monkeypatch.setattr(crud.TicketRepository, "list_by_user", counting)
+    monkeypatch.setattr(crud, "list_tickets_by_user", counting)
 
     create_ticket(user_client)
     user_client.get("/tickets")
