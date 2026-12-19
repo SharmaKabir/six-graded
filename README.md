@@ -15,7 +15,7 @@ SupportTicketManagement/
 ├── models.py          # User, SupportTicket
 ├── schemas.py         # request / response Pydantic models
 ├── auth.py            # password hashing, session-based auth + role dependencies
-├── crud.py            # user functions and TicketRepository
+├── crud.py            # plain database functions for users and tickets
 ├── cache.py           # per-user ticket-list cache (TTL 60 s)
 ├── logging_config.py  # logs/application.log setup
 ├── seed_admin.py      # one-off administrator creation
@@ -96,7 +96,7 @@ These passwords are intentionally short (the seed script bypasses the 8-characte
 pytest -v
 ```
 
-Tests use an in-memory SQLite database and write logs to a temporary file, so the real database and `logs/application.log` are untouched. `tests/test_tickets.py` covers the API scenarios (P/N), caching and log hygiene; `tests/test_mocking.py` replaces the ticket repository (`get_ticket_repo`), the authenticated user (`get_current_user`) and the DB session (`get_db`) with `MagicMock`s through `app.dependency_overrides` and covers mocked GET, 404, POST and the exception scenarios E01–E06.
+Tests use an in-memory SQLite database and write logs to a temporary file, so the real database and `logs/application.log` are untouched. `tests/test_tickets.py` covers the API scenarios (P/N), caching and log hygiene; `tests/test_mocking.py` replaces the database session dependency (`get_db`) and the authenticated user (`get_current_user`) with `MagicMock`s through `app.dependency_overrides`, so no real database is involved, and covers mocked GET, 404, POST and the exception scenarios E01–E06.
 
 ## Regenerating the submission evidence
 
