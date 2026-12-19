@@ -9,7 +9,7 @@
     "status_ok": true,
     "screenshot": "Negative/invalid_email.png",
     "response": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"body\",\n        \"email\"\n      ],\n      \"msg\": \"value is not a valid email address: An email address must have an @-sign.\",\n      \"type\": \"value_error\"\n    }\n  ]\n}",
-    "log_entry": "2026-12-19 12:24:33,950 | WARNING | support_tickets | Invalid request data: POST /register - body.email (value_error)",
+    "log_entry": "2026-12-19 12:47:29,843 | WARNING | support_tickets | Invalid request data: POST /register - body.email (value_error)",
     "log_ok": true
   },
   {
@@ -22,7 +22,7 @@
     "status_ok": true,
     "screenshot": "Negative/missing_fields.png",
     "response": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"body\",\n        \"name\"\n      ],\n      \"msg\": \"Field required\",\n      \"type\": \"missing\"\n    }\n  ]\n}",
-    "log_entry": "2026-12-19 12:24:35,223 | WARNING | support_tickets | Invalid request data: POST /register - body.name (missing)",
+    "log_entry": "2026-12-19 12:47:31,087 | WARNING | support_tickets | Invalid request data: POST /register - body.name (missing)",
     "log_ok": true
   },
   {
@@ -35,7 +35,7 @@
     "status_ok": true,
     "screenshot": "Negative/admin_role_rejected.png",
     "response": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"body\",\n        \"role\"\n      ],\n      \"msg\": \"Extra inputs are not permitted\",\n      \"type\": \"extra_forbidden\"\n    }\n  ]\n}",
-    "log_entry": "2026-12-19 12:24:36,543 | WARNING | support_tickets | Invalid request data: POST /register - body.role (extra_forbidden)",
+    "log_entry": "2026-12-19 12:47:32,321 | WARNING | support_tickets | Invalid request data: POST /register - body.role (extra_forbidden)",
     "log_ok": true
   },
   {
@@ -48,7 +48,7 @@
     "status_ok": true,
     "screenshot": "Positive/register_user.png",
     "response": "{\n  \"message\": \"User registered successfully\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\",\n    \"role\": \"user\",\n    \"is_active\": true\n  }\n}",
-    "log_entry": "2026-12-19 12:24:38,053 | INFO | support_tickets | New user registered: user_id=2 email=asha@example.com",
+    "log_entry": "2026-12-19 12:47:33,801 | INFO | support_tickets | New user registered: user_id=2 email=asha@example.com",
     "log_ok": true
   },
   {
@@ -61,7 +61,7 @@
     "status_ok": true,
     "screenshot": "Negative/duplicate_email.png",
     "response": "{\n  \"detail\": \"Email already registered\"\n}",
-    "log_entry": "2026-12-19 12:24:39,289 | WARNING | support_tickets | Registration rejected: email already registered (asha@example.com)",
+    "log_entry": "2026-12-19 12:47:35,057 | WARNING | support_tickets | Registration rejected: email already registered (asha@example.com)",
     "log_ok": true
   },
   {
@@ -74,7 +74,7 @@
     "status_ok": true,
     "screenshot": "Negative/wrong_password.png",
     "response": "{\n  \"detail\": \"Invalid email or password\"\n}",
-    "log_entry": "2026-12-19 12:24:40,791 | WARNING | support_tickets | Invalid login credentials: email=asha@example.com",
+    "log_entry": "2026-12-19 12:47:36,490 | WARNING | support_tickets | Invalid login credentials: email=asha@example.com",
     "log_ok": true
   },
   {
@@ -87,7 +87,7 @@
     "status_ok": true,
     "screenshot": "Negative/unknown_email.png",
     "response": "{\n  \"detail\": \"Invalid email or password\"\n}",
-    "log_entry": "2026-12-19 12:24:42,045 | WARNING | support_tickets | Invalid login credentials: email=unknown@example.com",
+    "log_entry": "2026-12-19 12:47:37,754 | WARNING | support_tickets | Invalid login credentials: email=unknown@example.com",
     "log_ok": true
   },
   {
@@ -100,7 +100,7 @@
     "status_ok": true,
     "screenshot": "Negative/dashboard_without_login.png",
     "response": "{\n  \"detail\": \"Authentication required\"\n}",
-    "log_entry": "2026-12-19 12:24:43,288 | WARNING | support_tickets | Unauthorized access attempt: GET /dashboard - Authentication required",
+    "log_entry": "2026-12-19 12:47:39,021 | WARNING | support_tickets | Unauthorized access attempt: GET /dashboard - Authentication required",
     "log_ok": true
   },
   {
@@ -113,7 +113,7 @@
     "status_ok": true,
     "screenshot": "Positive/login.png",
     "response": "{\n  \"message\": \"Login successful\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\",\n    \"role\": \"user\",\n    \"is_active\": true\n  }\n}",
-    "log_entry": "2026-12-19 12:24:44,817 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
+    "log_entry": "2026-12-19 12:47:40,464 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
     "log_ok": true
   },
   {
@@ -126,7 +126,7 @@
     "status_ok": true,
     "screenshot": "Positive/user_dashboard.png",
     "response": "{\n  \"message\": \"Welcome Asha Rao (ID: 2)\",\n  \"user_id\": 2,\n  \"user_name\": \"Asha Rao\",\n  \"total_tickets\": 0,\n  \"open_tickets\": 0,\n  \"in_progress_tickets\": 0,\n  \"resolved_tickets\": 0,\n  \"recent_tickets\": []\n}",
-    "log_entry": "2026-12-19 12:24:46,051 | INFO | support_tickets | User dashboard accessed: user_id=2",
+    "log_entry": "2026-12-19 12:47:41,710 | INFO | support_tickets | User dashboard accessed: user_id=2",
     "log_ok": true
   },
   {
@@ -139,7 +139,7 @@
     "status_ok": true,
     "screenshot": "Negative/missing_title.png",
     "response": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"body\",\n        \"title\"\n      ],\n      \"msg\": \"Field required\",\n      \"type\": \"missing\"\n    }\n  ]\n}",
-    "log_entry": "2026-12-19 12:24:47,289 | WARNING | support_tickets | Invalid request data: POST /tickets - body.title (missing)",
+    "log_entry": "2026-12-19 12:47:42,890 | WARNING | support_tickets | Invalid request data: POST /tickets - body.title (missing)",
     "log_ok": true
   },
   {
@@ -152,7 +152,7 @@
     "status_ok": true,
     "screenshot": "Negative/empty_description.png",
     "response": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"body\",\n        \"description\"\n      ],\n      \"msg\": \"Value error, Must not be empty\",\n      \"type\": \"value_error\"\n    }\n  ]\n}",
-    "log_entry": "2026-12-19 12:24:48,523 | WARNING | support_tickets | Invalid request data: POST /tickets - body.description (value_error)",
+    "log_entry": "2026-12-19 12:47:44,105 | WARNING | support_tickets | Invalid request data: POST /tickets - body.description (value_error)",
     "log_ok": true
   },
   {
@@ -165,7 +165,7 @@
     "status_ok": true,
     "screenshot": "Negative/invalid_priority.png",
     "response": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"body\",\n        \"priority\"\n      ],\n      \"msg\": \"Input should be 'Low', 'Medium' or 'High'\",\n      \"type\": \"enum\"\n    }\n  ]\n}",
-    "log_entry": "2026-12-19 12:24:49,736 | WARNING | support_tickets | Invalid request data: POST /tickets - body.priority (enum)",
+    "log_entry": "2026-12-19 12:47:45,380 | WARNING | support_tickets | Invalid request data: POST /tickets - body.priority (enum)",
     "log_ok": true
   },
   {
@@ -177,8 +177,8 @@
     "status": 201,
     "status_ok": true,
     "screenshot": "Positive/create_ticket.png",
-    "response": "{\n  \"id\": 1,\n  \"title\": \"Unable to access email\",\n  \"description\": \"The email application displays an access error.\",\n  \"category\": \"Technical\",\n  \"priority\": \"Medium\",\n  \"status\": \"Open\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T06:54:50.980973\",\n  \"updated_at\": \"2026-12-19T06:54:50.980980\"\n}",
-    "log_entry": "2026-12-19 12:24:50,983 | INFO | support_tickets | Ticket created successfully: ticket_id=1 user_id=2",
+    "response": "{\n  \"id\": 1,\n  \"title\": \"Unable to access email\",\n  \"description\": \"The email application displays an access error.\",\n  \"category\": \"Technical\",\n  \"priority\": \"Medium\",\n  \"status\": \"Open\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T07:17:46.611519\",\n  \"updated_at\": \"2026-12-19T07:17:46.611525\"\n}",
+    "log_entry": "2026-12-19 12:47:46,613 | INFO | support_tickets | Ticket created successfully: ticket_id=1 user_id=2",
     "log_ok": true
   },
   {
@@ -190,8 +190,8 @@
     "status": 201,
     "status_ok": true,
     "screenshot": null,
-    "response": "{\n  \"id\": 2,\n  \"title\": \"Invoice question\",\n  \"description\": \"Please explain the invoice.\",\n  \"category\": \"Billing\",\n  \"priority\": \"Low\",\n  \"status\": \"Open\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T06:54:52.204078\",\n  \"updated_at\": \"2026-12-19T06:54:52.204085\"\n}",
-    "log_entry": "2026-12-19 12:24:52,205 | INFO | support_tickets | Ticket created successfully: ticket_id=2 user_id=2",
+    "response": "{\n  \"id\": 2,\n  \"title\": \"Invoice question\",\n  \"description\": \"Please explain the invoice.\",\n  \"category\": \"Billing\",\n  \"priority\": \"Low\",\n  \"status\": \"Open\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T07:17:47.922510\",\n  \"updated_at\": \"2026-12-19T07:17:47.922515\"\n}",
+    "log_entry": "2026-12-19 12:47:47,923 | INFO | support_tickets | Ticket created successfully: ticket_id=2 user_id=2",
     "log_ok": true
   },
   {
@@ -203,8 +203,8 @@
     "status": 200,
     "status_ok": true,
     "screenshot": "Positive/get_my_tickets.png",
-    "response": "[\n  {\n    \"id\": 1,\n    \"title\": \"Unable to access email\",\n    \"description\": \"The email application displays an access error.\",\n    \"category\": \"Technical\",\n    \"priority\": \"Medium\",\n    \"status\": \"Open\",\n    \"user_id\": 2,\n    \"created_at\": \"2026-12-19T06:54:50.980973\",\n    \"updated_at\": \"2026-12-19",
-    "log_entry": "2026-12-19 12:24:53,323 | INFO | support_tickets | Tickets retrieved: user_id=2 count=2",
+    "response": "[\n  {\n    \"id\": 1,\n    \"title\": \"Unable to access email\",\n    \"description\": \"The email application displays an access error.\",\n    \"category\": \"Technical\",\n    \"priority\": \"Medium\",\n    \"status\": \"Open\",\n    \"user_id\": 2,\n    \"created_at\": \"2026-12-19T07:17:46.611519\",\n    \"updated_at\": \"2026-12-19",
+    "log_entry": "2026-12-19 12:47:49,045 | INFO | support_tickets | Tickets retrieved: user_id=2 count=2",
     "log_ok": true
   },
   {
@@ -216,8 +216,8 @@
     "status": 200,
     "status_ok": true,
     "screenshot": null,
-    "response": "[\n  {\n    \"id\": 1,\n    \"title\": \"Unable to access email\",\n    \"description\": \"The email application displays an access error.\",\n    \"category\": \"Technical\",\n    \"priority\": \"Medium\",\n    \"status\": \"Open\",\n    \"user_id\": 2,\n    \"created_at\": \"2026-12-19T06:54:50.980973\",\n    \"updated_at\": \"2026-12-19",
-    "log_entry": "2026-12-19 12:24:54,523 | INFO | support_tickets | Tickets retrieved (cache hit): user_id=2 count=2",
+    "response": "[\n  {\n    \"id\": 1,\n    \"title\": \"Unable to access email\",\n    \"description\": \"The email application displays an access error.\",\n    \"category\": \"Technical\",\n    \"priority\": \"Medium\",\n    \"status\": \"Open\",\n    \"user_id\": 2,\n    \"created_at\": \"2026-12-19T07:17:46.611519\",\n    \"updated_at\": \"2026-12-19",
+    "log_entry": "2026-12-19 12:47:50,204 | INFO | support_tickets | Tickets retrieved (cache hit): user_id=2 count=2",
     "log_ok": true
   },
   {
@@ -229,8 +229,8 @@
     "status": 200,
     "status_ok": true,
     "screenshot": "Positive/get_ticket.png",
-    "response": "{\n  \"id\": 1,\n  \"title\": \"Unable to access email\",\n  \"description\": \"The email application displays an access error.\",\n  \"category\": \"Technical\",\n  \"priority\": \"Medium\",\n  \"status\": \"Open\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T06:54:50.980973\",\n  \"updated_at\": \"2026-12-19T06:54:50.980980\"\n}",
-    "log_entry": "2026-12-19 12:24:55,630 | INFO | support_tickets | Ticket retrieved: ticket_id=1 user_id=2",
+    "response": "{\n  \"id\": 1,\n  \"title\": \"Unable to access email\",\n  \"description\": \"The email application displays an access error.\",\n  \"category\": \"Technical\",\n  \"priority\": \"Medium\",\n  \"status\": \"Open\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T07:17:46.611519\",\n  \"updated_at\": \"2026-12-19T07:17:46.611525\"\n}",
+    "log_entry": "2026-12-19 12:47:51,311 | INFO | support_tickets | Ticket retrieved: ticket_id=1 user_id=2",
     "log_ok": true
   },
   {
@@ -242,8 +242,8 @@
     "status": 200,
     "status_ok": true,
     "screenshot": "Positive/put_update_ticket.png",
-    "response": "{\n  \"id\": 1,\n  \"title\": \"Unable to access email\",\n  \"description\": \"The issue still occurs after restarting.\",\n  \"category\": \"Technical\",\n  \"priority\": \"High\",\n  \"status\": \"Open\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T06:54:50.980973\",\n  \"updated_at\": \"2026-12-19T06:54:56.856622\"\n}",
-    "log_entry": "2026-12-19 12:24:56,858 | INFO | support_tickets | Ticket updated successfully: ticket_id=1 user_id=2",
+    "response": "{\n  \"id\": 1,\n  \"title\": \"Unable to access email\",\n  \"description\": \"The issue still occurs after restarting.\",\n  \"category\": \"Technical\",\n  \"priority\": \"High\",\n  \"status\": \"Open\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T07:17:46.611519\",\n  \"updated_at\": \"2026-12-19T07:17:52.571586\"\n}",
+    "log_entry": "2026-12-19 12:47:52,572 | INFO | support_tickets | Ticket updated successfully: ticket_id=1 user_id=2",
     "log_ok": true
   },
   {
@@ -255,8 +255,8 @@
     "status": 200,
     "status_ok": true,
     "screenshot": "Positive/patch_update_ticket.png",
-    "response": "{\n  \"id\": 1,\n  \"title\": \"Unable to access email\",\n  \"description\": \"The issue still occurs after restarting.\",\n  \"category\": \"Technical\",\n  \"priority\": \"Low\",\n  \"status\": \"Open\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T06:54:50.980973\",\n  \"updated_at\": \"2026-12-19T06:54:58.071031\"\n}",
-    "log_entry": "2026-12-19 12:24:58,072 | INFO | support_tickets | Ticket updated successfully: ticket_id=1 user_id=2",
+    "response": "{\n  \"id\": 1,\n  \"title\": \"Unable to access email\",\n  \"description\": \"The issue still occurs after restarting.\",\n  \"category\": \"Technical\",\n  \"priority\": \"Low\",\n  \"status\": \"Open\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T07:17:46.611519\",\n  \"updated_at\": \"2026-12-19T07:17:53.789785\"\n}",
+    "log_entry": "2026-12-19 12:47:53,791 | INFO | support_tickets | Ticket updated successfully: ticket_id=1 user_id=2",
     "log_ok": true
   },
   {
@@ -269,7 +269,7 @@
     "status_ok": true,
     "screenshot": "Negative/invalid_category.png",
     "response": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"body\",\n        \"category\"\n      ],\n      \"msg\": \"Input should be 'Technical', 'Billing' or 'General'\",\n      \"type\": \"enum\"\n    }\n  ]\n}",
-    "log_entry": "2026-12-19 12:24:59,286 | WARNING | support_tickets | Invalid request data: PUT /tickets/1 - body.category (enum)",
+    "log_entry": "2026-12-19 12:47:55,022 | WARNING | support_tickets | Invalid request data: PUT /tickets/1 - body.category (enum)",
     "log_ok": true
   },
   {
@@ -282,7 +282,7 @@
     "status_ok": true,
     "screenshot": "Negative/get_missing_ticket.png",
     "response": "{\n  \"detail\": \"Ticket not found\"\n}",
-    "log_entry": "2026-12-19 12:25:00,538 | WARNING | support_tickets | Ticket not found: GET /tickets/9999",
+    "log_entry": "2026-12-19 12:47:56,226 | WARNING | support_tickets | Ticket not found: GET /tickets/9999",
     "log_ok": true
   },
   {
@@ -295,7 +295,7 @@
     "status_ok": true,
     "screenshot": "Negative/update_missing_ticket.png",
     "response": "{\n  \"detail\": \"Ticket not found\"\n}",
-    "log_entry": "2026-12-19 12:25:01,753 | WARNING | support_tickets | Ticket not found: PUT /tickets/9999",
+    "log_entry": "2026-12-19 12:47:57,449 | WARNING | support_tickets | Ticket not found: PUT /tickets/9999",
     "log_ok": true
   },
   {
@@ -308,7 +308,7 @@
     "status_ok": true,
     "screenshot": "Negative/delete_missing_ticket.png",
     "response": "{\n  \"detail\": \"Ticket not found\"\n}",
-    "log_entry": "2026-12-19 12:25:02,958 | WARNING | support_tickets | Ticket not found: DELETE /tickets/9999",
+    "log_entry": "2026-12-19 12:47:58,677 | WARNING | support_tickets | Ticket not found: DELETE /tickets/9999",
     "log_ok": true
   },
   {
@@ -321,7 +321,7 @@
     "status_ok": true,
     "screenshot": null,
     "response": "{\n  \"message\": \"Logout successful\"\n}",
-    "log_entry": "2026-12-19 12:25:04,170 | INFO | support_tickets | User logged out: user_id=2",
+    "log_entry": "2026-12-19 12:47:59,868 | INFO | support_tickets | User logged out: user_id=2",
     "log_ok": true
   },
   {
@@ -334,7 +334,7 @@
     "status_ok": true,
     "screenshot": null,
     "response": "{\n  \"message\": \"User registered successfully\",\n  \"user\": {\n    \"id\": 3,\n    \"name\": \"Ravi Kumar\",\n    \"email\": \"ravi@example.com\",\n    \"role\": \"user\",\n    \"is_active\": true\n  }\n}",
-    "log_entry": "2026-12-19 12:25:05,513 | INFO | support_tickets | New user registered: user_id=3 email=ravi@example.com",
+    "log_entry": "2026-12-19 12:48:01,243 | INFO | support_tickets | New user registered: user_id=3 email=ravi@example.com",
     "log_ok": true
   },
   {
@@ -347,7 +347,7 @@
     "status_ok": true,
     "screenshot": null,
     "response": "{\n  \"message\": \"Login successful\",\n  \"user\": {\n    \"id\": 3,\n    \"name\": \"Ravi Kumar\",\n    \"email\": \"ravi@example.com\",\n    \"role\": \"user\",\n    \"is_active\": true\n  }\n}",
-    "log_entry": "2026-12-19 12:25:06,877 | INFO | support_tickets | User logged in successfully: user_id=3 role=user",
+    "log_entry": "2026-12-19 12:48:02,630 | INFO | support_tickets | User logged in successfully: user_id=3 role=user",
     "log_ok": true
   },
   {
@@ -359,8 +359,8 @@
     "status": 201,
     "status_ok": true,
     "screenshot": null,
-    "response": "{\n  \"id\": 3,\n  \"title\": \"VPN not connecting\",\n  \"description\": \"The email application displays an access error.\",\n  \"category\": \"Technical\",\n  \"priority\": \"Medium\",\n  \"status\": \"Open\",\n  \"user_id\": 3,\n  \"created_at\": \"2026-12-19T06:55:08.024935\",\n  \"updated_at\": \"2026-12-19T06:55:08.024940\"\n}",
-    "log_entry": "2026-12-19 12:25:08,027 | INFO | support_tickets | Ticket created successfully: ticket_id=3 user_id=3",
+    "response": "{\n  \"id\": 3,\n  \"title\": \"VPN not connecting\",\n  \"description\": \"The email application displays an access error.\",\n  \"category\": \"Technical\",\n  \"priority\": \"Medium\",\n  \"status\": \"Open\",\n  \"user_id\": 3,\n  \"created_at\": \"2026-12-19T07:18:03.789069\",\n  \"updated_at\": \"2026-12-19T07:18:03.789073\"\n}",
+    "log_entry": "2026-12-19 12:48:03,790 | INFO | support_tickets | Ticket created successfully: ticket_id=3 user_id=3",
     "log_ok": true
   },
   {
@@ -373,7 +373,7 @@
     "status_ok": true,
     "screenshot": "Negative/another_users_ticket.png",
     "response": "{\n  \"detail\": \"You do not have permission to access this resource\"\n}",
-    "log_entry": "2026-12-19 12:25:09,126 | WARNING | support_tickets | Forbidden access: GET /tickets/2 by user_id=3 role=user",
+    "log_entry": "2026-12-19 12:48:04,915 | WARNING | support_tickets | Forbidden access: GET /tickets/2 by user_id=3 role=user",
     "log_ok": true
   },
   {
@@ -386,7 +386,7 @@
     "status_ok": true,
     "screenshot": "Negative/admin_dashboard_as_user.png",
     "response": "{\n  \"detail\": \"You do not have permission to access this resource\"\n}",
-    "log_entry": "2026-12-19 12:25:10,337 | WARNING | support_tickets | Forbidden access: GET /admin/dashboard by user_id=3 role=user",
+    "log_entry": "2026-12-19 12:48:06,119 | WARNING | support_tickets | Forbidden access: GET /admin/dashboard by user_id=3 role=user",
     "log_ok": true
   },
   {
@@ -399,7 +399,7 @@
     "status_ok": true,
     "screenshot": "Negative/admin_ticket_update_as_user.png",
     "response": "{\n  \"detail\": \"You do not have permission to access this resource\"\n}",
-    "log_entry": "2026-12-19 12:25:11,553 | WARNING | support_tickets | Forbidden access: PATCH /admin/tickets/2 by user_id=3 role=user",
+    "log_entry": "2026-12-19 12:48:07,343 | WARNING | support_tickets | Forbidden access: PATCH /admin/tickets/2 by user_id=3 role=user",
     "log_ok": true
   },
   {
@@ -412,7 +412,7 @@
     "status_ok": true,
     "screenshot": null,
     "response": "{\n  \"message\": \"Logout successful\"\n}",
-    "log_entry": "2026-12-19 12:25:12,751 | INFO | support_tickets | User logged out: user_id=3",
+    "log_entry": "2026-12-19 12:48:08,604 | INFO | support_tickets | User logged out: user_id=3",
     "log_ok": true
   },
   {
@@ -425,7 +425,7 @@
     "status_ok": true,
     "screenshot": null,
     "response": "{\n  \"message\": \"Login successful\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\",\n    \"role\": \"user\",\n    \"is_active\": true\n  }\n}",
-    "log_entry": "2026-12-19 12:25:14,089 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
+    "log_entry": "2026-12-19 12:48:10,014 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
     "log_ok": true
   },
   {
@@ -438,7 +438,7 @@
     "status_ok": true,
     "screenshot": "Positive/delete_own_ticket.png",
     "response": "{\n  \"message\": \"Ticket deleted successfully\"\n}",
-    "log_entry": "2026-12-19 12:25:15,226 | INFO | support_tickets | Ticket deleted: ticket_id=1 user_id=2",
+    "log_entry": "2026-12-19 12:48:11,217 | INFO | support_tickets | Ticket deleted: ticket_id=1 user_id=2",
     "log_ok": true
   },
   {
@@ -451,7 +451,7 @@
     "status_ok": true,
     "screenshot": "Positive/logout.png",
     "response": "{\n  \"message\": \"Logout successful\"\n}",
-    "log_entry": "2026-12-19 12:25:16,400 | INFO | support_tickets | User logged out: user_id=2",
+    "log_entry": "2026-12-19 12:48:12,494 | INFO | support_tickets | User logged out: user_id=2",
     "log_ok": true
   },
   {
@@ -464,7 +464,7 @@
     "status_ok": true,
     "screenshot": "Negative/access_after_logout.png",
     "response": "{\n  \"detail\": \"Authentication required\"\n}",
-    "log_entry": "2026-12-19 12:25:17,551 | WARNING | support_tickets | Unauthorized access attempt: GET /tickets - Authentication required",
+    "log_entry": "2026-12-19 12:48:13,703 | WARNING | support_tickets | Unauthorized access attempt: GET /tickets - Authentication required",
     "log_ok": true
   },
   {
@@ -477,7 +477,7 @@
     "status_ok": true,
     "screenshot": "Positive/admin_login.png",
     "response": "{\n  \"message\": \"Login successful\",\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Support Admin\",\n    \"email\": \"admin@example.com\",\n    \"role\": \"admin\",\n    \"is_active\": true\n  }\n}",
-    "log_entry": "2026-12-19 12:25:18,955 | INFO | support_tickets | User logged in successfully: user_id=1 role=admin",
+    "log_entry": "2026-12-19 12:48:15,111 | INFO | support_tickets | User logged in successfully: user_id=1 role=admin",
     "log_ok": true
   },
   {
@@ -490,7 +490,7 @@
     "status_ok": true,
     "screenshot": "Positive/admin_dashboard.png",
     "response": "{\n  \"total_users\": 3,\n  \"total_tickets\": 2,\n  \"open_tickets\": 2,\n  \"in_progress_tickets\": 0,\n  \"resolved_tickets\": 0,\n  \"closed_tickets\": 0\n}",
-    "log_entry": "2026-12-19 12:25:20,203 | INFO | support_tickets | Admin dashboard accessed: admin_id=1",
+    "log_entry": "2026-12-19 12:48:16,371 | INFO | support_tickets | Admin dashboard accessed: admin_id=1",
     "log_ok": true
   },
   {
@@ -503,7 +503,7 @@
     "status_ok": true,
     "screenshot": "Positive/admin_list_users.png",
     "response": "[\n  {\n    \"id\": 1,\n    \"name\": \"Support Admin\",\n    \"email\": \"admin@example.com\",\n    \"role\": \"admin\",\n    \"is_active\": true\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\",\n    \"role\": \"user\",\n    \"is_active\": true\n  },\n  {\n    \"id\": 3,\n    \"name\": \"Ravi Kumar\",\n    \"e",
-    "log_entry": "2026-12-19 12:25:21,371 | INFO | support_tickets | Admin retrieved users: admin_id=1 count=3",
+    "log_entry": "2026-12-19 12:48:17,565 | INFO | support_tickets | Admin retrieved users: admin_id=1 count=3",
     "log_ok": true
   },
   {
@@ -515,8 +515,8 @@
     "status": 200,
     "status_ok": true,
     "screenshot": "Positive/admin_list_tickets.png",
-    "response": "[\n  {\n    \"id\": 2,\n    \"title\": \"Invoice question\",\n    \"description\": \"Please explain the invoice.\",\n    \"category\": \"Billing\",\n    \"priority\": \"Low\",\n    \"status\": \"Open\",\n    \"user_id\": 2,\n    \"created_at\": \"2026-12-19T06:54:52.204078\",\n    \"updated_at\": \"2026-12-19T06:54:52.204085\",\n    \"owner\":",
-    "log_entry": "2026-12-19 12:25:22,554 | INFO | support_tickets | Admin retrieved all tickets: admin_id=1 count=2",
+    "response": "[\n  {\n    \"id\": 2,\n    \"title\": \"Invoice question\",\n    \"description\": \"Please explain the invoice.\",\n    \"category\": \"Billing\",\n    \"priority\": \"Low\",\n    \"status\": \"Open\",\n    \"user_id\": 2,\n    \"created_at\": \"2026-12-19T07:17:47.922510\",\n    \"updated_at\": \"2026-12-19T07:17:47.922515\",\n    \"owner\":",
+    "log_entry": "2026-12-19 12:48:18,834 | INFO | support_tickets | Admin retrieved all tickets: admin_id=1 count=2",
     "log_ok": true
   },
   {
@@ -528,8 +528,8 @@
     "status": 200,
     "status_ok": true,
     "screenshot": "Positive/admin_update_status.png",
-    "response": "{\n  \"id\": 2,\n  \"title\": \"Invoice question\",\n  \"description\": \"Please explain the invoice.\",\n  \"category\": \"Billing\",\n  \"priority\": \"Low\",\n  \"status\": \"In Progress\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T06:54:52.204078\",\n  \"updated_at\": \"2026-12-19T06:55:23.758694\"\n}",
-    "log_entry": "2026-12-19 12:25:23,760 | INFO | support_tickets | Administrator updated ticket: admin_id=1 ticket_id=2 changes={'status': 'In Progress'}",
+    "response": "{\n  \"id\": 2,\n  \"title\": \"Invoice question\",\n  \"description\": \"Please explain the invoice.\",\n  \"category\": \"Billing\",\n  \"priority\": \"Low\",\n  \"status\": \"In Progress\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T07:17:47.922510\",\n  \"updated_at\": \"2026-12-19T07:18:20.132089\"\n}",
+    "log_entry": "2026-12-19 12:48:20,133 | INFO | support_tickets | Administrator updated ticket: admin_id=1 ticket_id=2 changes={'status': 'In Progress'}",
     "log_ok": true
   },
   {
@@ -541,8 +541,8 @@
     "status": 200,
     "status_ok": true,
     "screenshot": "Positive/admin_update_priority.png",
-    "response": "{\n  \"id\": 2,\n  \"title\": \"Invoice question\",\n  \"description\": \"Please explain the invoice.\",\n  \"category\": \"Billing\",\n  \"priority\": \"High\",\n  \"status\": \"In Progress\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T06:54:52.204078\",\n  \"updated_at\": \"2026-12-19T06:55:25.031717\"\n}",
-    "log_entry": "2026-12-19 12:25:25,032 | INFO | support_tickets | Administrator updated ticket: admin_id=1 ticket_id=2 changes={'priority': 'High'}",
+    "response": "{\n  \"id\": 2,\n  \"title\": \"Invoice question\",\n  \"description\": \"Please explain the invoice.\",\n  \"category\": \"Billing\",\n  \"priority\": \"High\",\n  \"status\": \"In Progress\",\n  \"user_id\": 2,\n  \"created_at\": \"2026-12-19T07:17:47.922510\",\n  \"updated_at\": \"2026-12-19T07:18:21.418395\"\n}",
+    "log_entry": "2026-12-19 12:48:21,419 | INFO | support_tickets | Administrator updated ticket: admin_id=1 ticket_id=2 changes={'priority': 'High'}",
     "log_ok": true
   },
   {
@@ -555,7 +555,7 @@
     "status_ok": true,
     "screenshot": "Positive/admin_delete_ticket.png",
     "response": "{\n  \"message\": \"Ticket deleted successfully\"\n}",
-    "log_entry": "2026-12-19 12:25:26,297 | INFO | support_tickets | Ticket deleted: ticket_id=3 user_id=1",
+    "log_entry": "2026-12-19 12:48:22,701 | INFO | support_tickets | Ticket deleted: ticket_id=3 user_id=1",
     "log_ok": true
   },
   {
@@ -568,7 +568,7 @@
     "status_ok": true,
     "screenshot": null,
     "response": "{\n  \"message\": \"Logout successful\"\n}",
-    "log_entry": "2026-12-19 12:25:27,601 | INFO | support_tickets | User logged out: user_id=1",
+    "log_entry": "2026-12-19 12:48:23,901 | INFO | support_tickets | User logged out: user_id=1",
     "log_ok": true
   },
   {
@@ -581,7 +581,7 @@
     "status_ok": true,
     "screenshot": null,
     "response": "{\n  \"message\": \"Login successful\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\",\n    \"role\": \"user\",\n    \"is_active\": true\n  }\n}",
-    "log_entry": "2026-12-19 12:25:29,717 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
+    "log_entry": "2026-12-19 12:48:26,492 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
     "log_ok": true
   },
   {
@@ -594,7 +594,7 @@
     "status_ok": true,
     "screenshot": "Exceptions/database_failure.png",
     "response": "{\n  \"detail\": \"Database operation failed\"\n}",
-    "log_entry": "2026-12-19 12:25:30,870 | ERROR | support_tickets | Database operation failed: POST /tickets",
+    "log_entry": "2026-12-19 12:48:27,638 | ERROR | support_tickets | Database operation failed: POST /tickets",
     "log_ok": true
   },
   {
@@ -607,7 +607,7 @@
     "status_ok": true,
     "screenshot": null,
     "response": "{\n  \"message\": \"Login successful\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\",\n    \"role\": \"user\",\n    \"is_active\": true\n  }\n}",
-    "log_entry": "2026-12-19 12:25:33,026 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
+    "log_entry": "2026-12-19 12:48:29,885 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
     "log_ok": true
   },
   {
@@ -620,7 +620,7 @@
     "status_ok": true,
     "screenshot": "Exceptions/retrieval_failure.png",
     "response": "{\n  \"detail\": \"Database operation failed\"\n}",
-    "log_entry": "2026-12-19 12:25:34,169 | ERROR | support_tickets | Database operation failed: GET /tickets",
+    "log_entry": "2026-12-19 12:48:31,004 | ERROR | support_tickets | Database operation failed: GET /tickets",
     "log_ok": true
   },
   {
@@ -633,7 +633,7 @@
     "status_ok": true,
     "screenshot": null,
     "response": "{\n  \"message\": \"Login successful\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\",\n    \"role\": \"user\",\n    \"is_active\": true\n  }\n}",
-    "log_entry": "2026-12-19 12:25:36,268 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
+    "log_entry": "2026-12-19 12:48:33,158 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
     "log_ok": true
   },
   {
@@ -646,7 +646,7 @@
     "status_ok": true,
     "screenshot": "Exceptions/update_exception.png",
     "response": "{\n  \"detail\": \"An unexpected error occurred\"\n}",
-    "log_entry": "2026-12-19 12:25:37,456 | ERROR | support_tickets | Unexpected application exception: PUT /tickets/2",
+    "log_entry": "2026-12-19 12:48:34,342 | ERROR | support_tickets | Unexpected application exception: PUT /tickets/2",
     "log_ok": true
   },
   {
@@ -659,7 +659,7 @@
     "status_ok": true,
     "screenshot": null,
     "response": "{\n  \"message\": \"Login successful\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\",\n    \"role\": \"user\",\n    \"is_active\": true\n  }\n}",
-    "log_entry": "2026-12-19 12:25:39,662 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
+    "log_entry": "2026-12-19 12:48:36,542 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
     "log_ok": true
   },
   {
@@ -672,7 +672,7 @@
     "status_ok": true,
     "screenshot": "Exceptions/delete_exception.png",
     "response": "{\n  \"detail\": \"An unexpected error occurred\"\n}",
-    "log_entry": "2026-12-19 12:25:40,826 | ERROR | support_tickets | Unexpected application exception: DELETE /tickets/2",
+    "log_entry": "2026-12-19 12:48:37,693 | ERROR | support_tickets | Unexpected application exception: DELETE /tickets/2",
     "log_ok": true
   },
   {
@@ -685,7 +685,7 @@
     "status_ok": true,
     "screenshot": null,
     "response": "{\n  \"message\": \"Login successful\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\",\n    \"role\": \"user\",\n    \"is_active\": true\n  }\n}",
-    "log_entry": "2026-12-19 12:25:43,072 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
+    "log_entry": "2026-12-19 12:48:39,883 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
     "log_ok": true
   },
   {
@@ -698,7 +698,7 @@
     "status_ok": true,
     "screenshot": "Exceptions/mocked_dependency_exception.png",
     "response": "{\n  \"detail\": \"An unexpected error occurred\"\n}",
-    "log_entry": "2026-12-19 12:25:44,198 | ERROR | support_tickets | Unexpected application exception: GET /tickets/2",
+    "log_entry": "2026-12-19 12:48:41,067 | ERROR | support_tickets | Unexpected application exception: GET /tickets/2",
     "log_ok": true
   },
   {
@@ -711,7 +711,7 @@
     "status_ok": true,
     "screenshot": null,
     "response": "{\n  \"message\": \"Login successful\",\n  \"user\": {\n    \"id\": 2,\n    \"name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\",\n    \"role\": \"user\",\n    \"is_active\": true\n  }\n}",
-    "log_entry": "2026-12-19 12:25:46,515 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
+    "log_entry": "2026-12-19 12:48:43,251 | INFO | support_tickets | User logged in successfully: user_id=2 role=user",
     "log_ok": true
   },
   {
@@ -724,7 +724,7 @@
     "status_ok": true,
     "screenshot": "Exceptions/database_session_failure.png",
     "response": "{\n  \"detail\": \"Database operation failed\"\n}",
-    "log_entry": "2026-12-19 12:25:47,646 | ERROR | support_tickets | Database operation failed: GET /dashboard",
+    "log_entry": "2026-12-19 12:48:44,385 | ERROR | support_tickets | Database operation failed: GET /dashboard",
     "log_ok": true
   }
 ]

@@ -71,4 +71,4 @@ else:
     raise SystemExit("Set FAULT to one of E01..E06")
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    uvicorn.run(app, host="127.0.0.1", port=int(os.getenv("EVIDENCE_PORT", "8000")))

@@ -1,52 +1,343 @@
-2026-12-19 12:24:33,950 | WARNING | support_tickets | Invalid request data: POST /register - body.email (value_error)
-2026-12-19 12:24:35,223 | WARNING | support_tickets | Invalid request data: POST /register - body.name (missing)
-2026-12-19 12:24:36,543 | WARNING | support_tickets | Invalid request data: POST /register - body.role (extra_forbidden)
-2026-12-19 12:24:38,053 | INFO | support_tickets | New user registered: user_id=2 email=asha@example.com
-2026-12-19 12:24:39,289 | WARNING | support_tickets | Registration rejected: email already registered (asha@example.com)
-2026-12-19 12:24:39,290 | WARNING | support_tickets | HTTP 409: POST /register - Email already registered
-2026-12-19 12:24:40,791 | WARNING | support_tickets | Invalid login credentials: email=asha@example.com
-2026-12-19 12:24:40,793 | WARNING | support_tickets | Unauthorized access attempt: POST /login - Invalid email or password
-2026-12-19 12:24:42,045 | WARNING | support_tickets | Invalid login credentials: email=unknown@example.com
-2026-12-19 12:24:42,046 | WARNING | support_tickets | Unauthorized access attempt: POST /login - Invalid email or password
-2026-12-19 12:24:43,288 | WARNING | support_tickets | Unauthorized access attempt: GET /dashboard - Authentication required
-2026-12-19 12:24:44,817 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
-2026-12-19 12:24:46,051 | INFO | support_tickets | User dashboard accessed: user_id=2
-2026-12-19 12:24:47,289 | WARNING | support_tickets | Invalid request data: POST /tickets - body.title (missing)
-2026-12-19 12:24:48,523 | WARNING | support_tickets | Invalid request data: POST /tickets - body.description (value_error)
-2026-12-19 12:24:49,736 | WARNING | support_tickets | Invalid request data: POST /tickets - body.priority (enum)
-2026-12-19 12:24:50,983 | INFO | support_tickets | Ticket created successfully: ticket_id=1 user_id=2
-2026-12-19 12:24:52,205 | INFO | support_tickets | Ticket created successfully: ticket_id=2 user_id=2
-2026-12-19 12:24:53,323 | INFO | support_tickets | Tickets retrieved: user_id=2 count=2
-2026-12-19 12:24:54,523 | INFO | support_tickets | Tickets retrieved (cache hit): user_id=2 count=2
-2026-12-19 12:24:55,630 | INFO | support_tickets | Ticket retrieved: ticket_id=1 user_id=2
-2026-12-19 12:24:56,858 | INFO | support_tickets | Ticket updated successfully: ticket_id=1 user_id=2
-2026-12-19 12:24:58,072 | INFO | support_tickets | Ticket updated successfully: ticket_id=1 user_id=2
-2026-12-19 12:24:59,286 | WARNING | support_tickets | Invalid request data: PUT /tickets/1 - body.category (enum)
-2026-12-19 12:25:00,538 | WARNING | support_tickets | Ticket not found: GET /tickets/9999
-2026-12-19 12:25:01,753 | WARNING | support_tickets | Ticket not found: PUT /tickets/9999
-2026-12-19 12:25:02,958 | WARNING | support_tickets | Ticket not found: DELETE /tickets/9999
-2026-12-19 12:25:04,170 | INFO | support_tickets | User logged out: user_id=2
-2026-12-19 12:25:05,513 | INFO | support_tickets | New user registered: user_id=3 email=ravi@example.com
-2026-12-19 12:25:06,877 | INFO | support_tickets | User logged in successfully: user_id=3 role=user
-2026-12-19 12:25:08,027 | INFO | support_tickets | Ticket created successfully: ticket_id=3 user_id=3
-2026-12-19 12:25:09,126 | WARNING | support_tickets | Forbidden access: GET /tickets/2 by user_id=3 role=user
-2026-12-19 12:25:10,337 | WARNING | support_tickets | Forbidden access: GET /admin/dashboard by user_id=3 role=user
-2026-12-19 12:25:11,553 | WARNING | support_tickets | Forbidden access: PATCH /admin/tickets/2 by user_id=3 role=user
-2026-12-19 12:25:12,751 | INFO | support_tickets | User logged out: user_id=3
-2026-12-19 12:25:14,089 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
-2026-12-19 12:25:15,226 | INFO | support_tickets | Ticket deleted: ticket_id=1 user_id=2
-2026-12-19 12:25:16,400 | INFO | support_tickets | User logged out: user_id=2
-2026-12-19 12:25:17,551 | WARNING | support_tickets | Unauthorized access attempt: GET /tickets - Authentication required
-2026-12-19 12:25:18,955 | INFO | support_tickets | User logged in successfully: user_id=1 role=admin
-2026-12-19 12:25:20,203 | INFO | support_tickets | Admin dashboard accessed: admin_id=1
-2026-12-19 12:25:21,371 | INFO | support_tickets | Admin retrieved users: admin_id=1 count=3
-2026-12-19 12:25:22,554 | INFO | support_tickets | Admin retrieved all tickets: admin_id=1 count=2
-2026-12-19 12:25:23,760 | INFO | support_tickets | Administrator updated ticket: admin_id=1 ticket_id=2 changes={'status': 'In Progress'}
-2026-12-19 12:25:25,032 | INFO | support_tickets | Administrator updated ticket: admin_id=1 ticket_id=2 changes={'priority': 'High'}
-2026-12-19 12:25:26,297 | INFO | support_tickets | Ticket deleted: ticket_id=3 user_id=1
-2026-12-19 12:25:27,601 | INFO | support_tickets | User logged out: user_id=1
-2026-12-19 12:25:29,717 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
-2026-12-19 12:25:30,870 | ERROR | support_tickets | Database operation failed: POST /tickets
+2026-12-19 12:47:28,033 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:28,034 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.57
+2026-12-19 12:47:29,178 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:29,179 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.52
+2026-12-19 12:47:29,469 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:29,487 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=17.48
+2026-12-19 12:47:29,840 | INFO | support_tickets | Request started: POST /register
+2026-12-19 12:47:29,843 | WARNING | support_tickets | Invalid request data: POST /register - body.email (value_error)
+2026-12-19 12:47:29,843 | INFO | support_tickets | Request completed: POST /register status=422 duration_ms=3.12
+2026-12-19 12:47:30,818 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:30,819 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.32
+2026-12-19 12:47:30,853 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:30,854 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=1.27
+2026-12-19 12:47:31,086 | INFO | support_tickets | Request started: POST /register
+2026-12-19 12:47:31,087 | WARNING | support_tickets | Invalid request data: POST /register - body.name (missing)
+2026-12-19 12:47:31,087 | INFO | support_tickets | Request completed: POST /register status=422 duration_ms=1.37
+2026-12-19 12:47:32,068 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:32,068 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.27
+2026-12-19 12:47:32,085 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:32,085 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.59
+2026-12-19 12:47:32,320 | INFO | support_tickets | Request started: POST /register
+2026-12-19 12:47:32,321 | WARNING | support_tickets | Invalid request data: POST /register - body.role (extra_forbidden)
+2026-12-19 12:47:32,321 | INFO | support_tickets | Request completed: POST /register status=422 duration_ms=1.27
+2026-12-19 12:47:33,284 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:33,284 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.48
+2026-12-19 12:47:33,302 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:33,303 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.88
+2026-12-19 12:47:33,555 | INFO | support_tickets | Request started: POST /register
+2026-12-19 12:47:33,801 | INFO | support_tickets | New user registered: user_id=2 email=asha@example.com
+2026-12-19 12:47:33,802 | INFO | support_tickets | Request completed: POST /register status=201 duration_ms=246.98
+2026-12-19 12:47:34,784 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:34,784 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.52
+2026-12-19 12:47:34,802 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:34,803 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.88
+2026-12-19 12:47:35,055 | INFO | support_tickets | Request started: POST /register
+2026-12-19 12:47:35,057 | WARNING | support_tickets | Registration rejected: email already registered (asha@example.com)
+2026-12-19 12:47:35,057 | WARNING | support_tickets | HTTP 409: POST /register - Email already registered
+2026-12-19 12:47:35,058 | INFO | support_tickets | Request completed: POST /register status=409 duration_ms=2.86
+2026-12-19 12:47:36,009 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:36,009 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.46
+2026-12-19 12:47:36,026 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:36,027 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.70
+2026-12-19 12:47:36,270 | INFO | support_tickets | Request started: POST /login
+2026-12-19 12:47:36,490 | WARNING | support_tickets | Invalid login credentials: email=asha@example.com
+2026-12-19 12:47:36,490 | WARNING | support_tickets | Unauthorized access attempt: POST /login - Invalid email or password
+2026-12-19 12:47:36,490 | INFO | support_tickets | Request completed: POST /login status=401 duration_ms=220.95
+2026-12-19 12:47:37,496 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:37,497 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.31
+2026-12-19 12:47:37,513 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:37,513 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.60
+2026-12-19 12:47:37,752 | INFO | support_tickets | Request started: POST /login
+2026-12-19 12:47:37,754 | WARNING | support_tickets | Invalid login credentials: email=unknown@example.com
+2026-12-19 12:47:37,754 | WARNING | support_tickets | Unauthorized access attempt: POST /login - Invalid email or password
+2026-12-19 12:47:37,754 | INFO | support_tickets | Request completed: POST /login status=401 duration_ms=1.66
+2026-12-19 12:47:38,709 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:38,710 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.49
+2026-12-19 12:47:38,739 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:38,748 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=9.92
+2026-12-19 12:47:39,020 | INFO | support_tickets | Request started: GET /dashboard
+2026-12-19 12:47:39,021 | WARNING | support_tickets | Unauthorized access attempt: GET /dashboard - Authentication required
+2026-12-19 12:47:39,022 | INFO | support_tickets | Request completed: GET /dashboard status=401 duration_ms=1.99
+2026-12-19 12:47:39,969 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:39,970 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.39
+2026-12-19 12:47:39,988 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:39,989 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=1.30
+2026-12-19 12:47:40,236 | INFO | support_tickets | Request started: POST /login
+2026-12-19 12:47:40,464 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
+2026-12-19 12:47:40,465 | INFO | support_tickets | Request completed: POST /login status=200 duration_ms=228.67
+2026-12-19 12:47:41,463 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:41,464 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.70
+2026-12-19 12:47:41,481 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:41,482 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.80
+2026-12-19 12:47:41,703 | INFO | support_tickets | Request started: GET /dashboard
+2026-12-19 12:47:41,710 | INFO | support_tickets | User dashboard accessed: user_id=2
+2026-12-19 12:47:41,711 | INFO | support_tickets | Request completed: GET /dashboard status=200 duration_ms=7.99
+2026-12-19 12:47:42,637 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:42,637 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.37
+2026-12-19 12:47:42,653 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:42,654 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=1.23
+2026-12-19 12:47:42,888 | INFO | support_tickets | Request started: POST /tickets
+2026-12-19 12:47:42,890 | WARNING | support_tickets | Invalid request data: POST /tickets - body.title (missing)
+2026-12-19 12:47:42,890 | INFO | support_tickets | Request completed: POST /tickets status=422 duration_ms=2.24
+2026-12-19 12:47:43,849 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:43,849 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.38
+2026-12-19 12:47:43,866 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:43,868 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=2.18
+2026-12-19 12:47:44,103 | INFO | support_tickets | Request started: POST /tickets
+2026-12-19 12:47:44,105 | WARNING | support_tickets | Invalid request data: POST /tickets - body.description (value_error)
+2026-12-19 12:47:44,105 | INFO | support_tickets | Request completed: POST /tickets status=422 duration_ms=1.78
+2026-12-19 12:47:45,085 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:45,086 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.86
+2026-12-19 12:47:45,105 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:45,105 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.82
+2026-12-19 12:47:45,371 | INFO | support_tickets | Request started: POST /tickets
+2026-12-19 12:47:45,380 | WARNING | support_tickets | Invalid request data: POST /tickets - body.priority (enum)
+2026-12-19 12:47:45,380 | INFO | support_tickets | Request completed: POST /tickets status=422 duration_ms=8.92
+2026-12-19 12:47:46,351 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:46,352 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.52
+2026-12-19 12:47:46,368 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:46,369 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.65
+2026-12-19 12:47:46,603 | INFO | support_tickets | Request started: POST /tickets
+2026-12-19 12:47:46,613 | INFO | support_tickets | Ticket cache invalidated: key=tickets:user:2 existed=False
+2026-12-19 12:47:46,613 | INFO | support_tickets | Ticket created successfully: ticket_id=1 user_id=2
+2026-12-19 12:47:46,614 | INFO | support_tickets | Request completed: POST /tickets status=201 duration_ms=10.96
+2026-12-19 12:47:47,647 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:47,647 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.82
+2026-12-19 12:47:47,672 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:47,674 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=1.43
+2026-12-19 12:47:47,920 | INFO | support_tickets | Request started: POST /tickets
+2026-12-19 12:47:47,923 | INFO | support_tickets | Ticket cache invalidated: key=tickets:user:2 existed=False
+2026-12-19 12:47:47,923 | INFO | support_tickets | Ticket created successfully: ticket_id=2 user_id=2
+2026-12-19 12:47:47,924 | INFO | support_tickets | Request completed: POST /tickets status=201 duration_ms=3.57
+2026-12-19 12:47:48,758 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:48,759 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.56
+2026-12-19 12:47:48,805 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:48,806 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.67
+2026-12-19 12:47:49,037 | INFO | support_tickets | Request started: GET /tickets
+2026-12-19 12:47:49,043 | INFO | support_tickets | Ticket cache miss: key=tickets:user:2
+2026-12-19 12:47:49,045 | INFO | support_tickets | Ticket cache populated: key=tickets:user:2 ttl_seconds=60
+2026-12-19 12:47:49,045 | INFO | support_tickets | Tickets retrieved: user_id=2 count=2
+2026-12-19 12:47:49,046 | INFO | support_tickets | Request completed: GET /tickets status=200 duration_ms=8.49
+2026-12-19 12:47:49,971 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:49,971 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.33
+2026-12-19 12:47:49,987 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:49,989 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=1.22
+2026-12-19 12:47:50,202 | INFO | support_tickets | Request started: GET /tickets
+2026-12-19 12:47:50,204 | INFO | support_tickets | Ticket cache hit: key=tickets:user:2
+2026-12-19 12:47:50,204 | INFO | support_tickets | Tickets retrieved (cache hit): user_id=2 count=2
+2026-12-19 12:47:50,204 | INFO | support_tickets | Request completed: GET /tickets status=200 duration_ms=1.92
+2026-12-19 12:47:51,050 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:51,050 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.87
+2026-12-19 12:47:51,082 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:51,083 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.71
+2026-12-19 12:47:51,309 | INFO | support_tickets | Request started: GET /tickets/1
+2026-12-19 12:47:51,311 | INFO | support_tickets | Ticket retrieved: ticket_id=1 user_id=2
+2026-12-19 12:47:51,312 | INFO | support_tickets | Request completed: GET /tickets/1 status=200 duration_ms=3.51
+2026-12-19 12:47:52,279 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:52,280 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=1.36
+2026-12-19 12:47:52,298 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:52,298 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.69
+2026-12-19 12:47:52,556 | INFO | support_tickets | Request started: PUT /tickets/1
+2026-12-19 12:47:52,572 | INFO | support_tickets | Ticket cache invalidated: key=tickets:user:2 existed=True
+2026-12-19 12:47:52,572 | INFO | support_tickets | Ticket updated successfully: ticket_id=1 user_id=2
+2026-12-19 12:47:52,573 | INFO | support_tickets | Request completed: PUT /tickets/1 status=200 duration_ms=16.60
+2026-12-19 12:47:53,537 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:53,537 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.34
+2026-12-19 12:47:53,553 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:53,554 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.94
+2026-12-19 12:47:53,786 | INFO | support_tickets | Request started: PATCH /tickets/1
+2026-12-19 12:47:53,791 | INFO | support_tickets | Ticket cache invalidated: key=tickets:user:2 existed=False
+2026-12-19 12:47:53,791 | INFO | support_tickets | Ticket updated successfully: ticket_id=1 user_id=2
+2026-12-19 12:47:53,791 | INFO | support_tickets | Request completed: PATCH /tickets/1 status=200 duration_ms=4.67
+2026-12-19 12:47:54,754 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:54,755 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.96
+2026-12-19 12:47:54,774 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:54,775 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.61
+2026-12-19 12:47:55,020 | INFO | support_tickets | Request started: PUT /tickets/1
+2026-12-19 12:47:55,022 | WARNING | support_tickets | Invalid request data: PUT /tickets/1 - body.category (enum)
+2026-12-19 12:47:55,022 | INFO | support_tickets | Request completed: PUT /tickets/1 status=422 duration_ms=2.34
+2026-12-19 12:47:55,985 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:55,985 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.41
+2026-12-19 12:47:56,002 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:56,002 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.73
+2026-12-19 12:47:56,223 | INFO | support_tickets | Request started: GET /tickets/9999
+2026-12-19 12:47:56,226 | WARNING | support_tickets | Ticket not found: GET /tickets/9999
+2026-12-19 12:47:56,226 | INFO | support_tickets | Request completed: GET /tickets/9999 status=404 duration_ms=2.83
+2026-12-19 12:47:57,174 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:57,174 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.76
+2026-12-19 12:47:57,194 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:57,195 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=1.11
+2026-12-19 12:47:57,441 | INFO | support_tickets | Request started: PUT /tickets/9999
+2026-12-19 12:47:57,449 | WARNING | support_tickets | Ticket not found: PUT /tickets/9999
+2026-12-19 12:47:57,449 | INFO | support_tickets | Request completed: PUT /tickets/9999 status=404 duration_ms=8.03
+2026-12-19 12:47:58,417 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:58,417 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.43
+2026-12-19 12:47:58,434 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:58,435 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.74
+2026-12-19 12:47:58,674 | INFO | support_tickets | Request started: DELETE /tickets/9999
+2026-12-19 12:47:58,677 | WARNING | support_tickets | Ticket not found: DELETE /tickets/9999
+2026-12-19 12:47:58,677 | INFO | support_tickets | Request completed: DELETE /tickets/9999 status=404 duration_ms=2.74
+2026-12-19 12:47:59,620 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:47:59,622 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=1.52
+2026-12-19 12:47:59,641 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:47:59,642 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.86
+2026-12-19 12:47:59,867 | INFO | support_tickets | Request started: POST /logout
+2026-12-19 12:47:59,868 | INFO | support_tickets | User logged out: user_id=2
+2026-12-19 12:47:59,868 | INFO | support_tickets | Request completed: POST /logout status=200 duration_ms=1.41
+2026-12-19 12:48:00,718 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:00,719 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.70
+2026-12-19 12:48:00,752 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:00,752 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.68
+2026-12-19 12:48:01,003 | INFO | support_tickets | Request started: POST /register
+2026-12-19 12:48:01,243 | INFO | support_tickets | New user registered: user_id=3 email=ravi@example.com
+2026-12-19 12:48:01,243 | INFO | support_tickets | Request completed: POST /register status=201 duration_ms=240.68
+2026-12-19 12:48:02,106 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:02,106 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.64
+2026-12-19 12:48:02,135 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:02,136 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.65
+2026-12-19 12:48:02,391 | INFO | support_tickets | Request started: POST /login
+2026-12-19 12:48:02,630 | INFO | support_tickets | User logged in successfully: user_id=3 role=user
+2026-12-19 12:48:02,631 | INFO | support_tickets | Request completed: POST /login status=200 duration_ms=239.80
+2026-12-19 12:48:03,508 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:03,510 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=2.03
+2026-12-19 12:48:03,544 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:03,544 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.73
+2026-12-19 12:48:03,786 | INFO | support_tickets | Request started: POST /tickets
+2026-12-19 12:48:03,790 | INFO | support_tickets | Ticket cache invalidated: key=tickets:user:3 existed=False
+2026-12-19 12:48:03,790 | INFO | support_tickets | Ticket created successfully: ticket_id=3 user_id=3
+2026-12-19 12:48:03,790 | INFO | support_tickets | Request completed: POST /tickets status=201 duration_ms=4.23
+2026-12-19 12:48:04,631 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:04,632 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=1.35
+2026-12-19 12:48:04,670 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:04,670 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.82
+2026-12-19 12:48:04,909 | INFO | support_tickets | Request started: GET /tickets/2
+2026-12-19 12:48:04,915 | WARNING | support_tickets | Forbidden access: GET /tickets/2 by user_id=3 role=user
+2026-12-19 12:48:04,915 | INFO | support_tickets | Request completed: GET /tickets/2 status=403 duration_ms=6.32
+2026-12-19 12:48:05,873 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:05,874 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.47
+2026-12-19 12:48:05,891 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:05,892 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.80
+2026-12-19 12:48:06,117 | INFO | support_tickets | Request started: GET /admin/dashboard
+2026-12-19 12:48:06,119 | WARNING | support_tickets | Forbidden access: GET /admin/dashboard by user_id=3 role=user
+2026-12-19 12:48:06,119 | INFO | support_tickets | Request completed: GET /admin/dashboard status=403 duration_ms=2.32
+2026-12-19 12:48:07,040 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:07,041 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=1.24
+2026-12-19 12:48:07,060 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:07,061 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=1.24
+2026-12-19 12:48:07,337 | INFO | support_tickets | Request started: PATCH /admin/tickets/2
+2026-12-19 12:48:07,343 | WARNING | support_tickets | Forbidden access: PATCH /admin/tickets/2 by user_id=3 role=user
+2026-12-19 12:48:07,343 | INFO | support_tickets | Request completed: PATCH /admin/tickets/2 status=403 duration_ms=5.37
+2026-12-19 12:48:08,315 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:08,317 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=1.83
+2026-12-19 12:48:08,341 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:08,345 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=4.52
+2026-12-19 12:48:08,603 | INFO | support_tickets | Request started: POST /logout
+2026-12-19 12:48:08,604 | INFO | support_tickets | User logged out: user_id=3
+2026-12-19 12:48:08,605 | INFO | support_tickets | Request completed: POST /logout status=200 duration_ms=1.65
+2026-12-19 12:48:09,444 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:09,444 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.83
+2026-12-19 12:48:09,486 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:09,487 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.86
+2026-12-19 12:48:09,771 | INFO | support_tickets | Request started: POST /login
+2026-12-19 12:48:10,014 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
+2026-12-19 12:48:10,014 | INFO | support_tickets | Request completed: POST /login status=200 duration_ms=243.57
+2026-12-19 12:48:10,882 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:10,884 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=1.80
+2026-12-19 12:48:10,932 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:10,933 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.86
+2026-12-19 12:48:11,209 | INFO | support_tickets | Request started: DELETE /tickets/1
+2026-12-19 12:48:11,217 | INFO | support_tickets | Ticket cache invalidated: key=tickets:user:2 existed=False
+2026-12-19 12:48:11,217 | INFO | support_tickets | Ticket deleted: ticket_id=1 user_id=2
+2026-12-19 12:48:11,217 | INFO | support_tickets | Request completed: DELETE /tickets/1 status=200 duration_ms=8.13
+2026-12-19 12:48:12,168 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:12,172 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=4.80
+2026-12-19 12:48:12,208 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:12,210 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=2.67
+2026-12-19 12:48:12,489 | INFO | support_tickets | Request started: POST /logout
+2026-12-19 12:48:12,494 | INFO | support_tickets | User logged out: user_id=2
+2026-12-19 12:48:12,495 | INFO | support_tickets | Request completed: POST /logout status=200 duration_ms=5.83
+2026-12-19 12:48:13,424 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:13,425 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=1.51
+2026-12-19 12:48:13,453 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:13,458 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=4.26
+2026-12-19 12:48:13,701 | INFO | support_tickets | Request started: GET /tickets
+2026-12-19 12:48:13,703 | WARNING | support_tickets | Unauthorized access attempt: GET /tickets - Authentication required
+2026-12-19 12:48:13,703 | INFO | support_tickets | Request completed: GET /tickets status=401 duration_ms=1.85
+2026-12-19 12:48:14,621 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:14,622 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.31
+2026-12-19 12:48:14,646 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:14,646 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.49
+2026-12-19 12:48:14,885 | INFO | support_tickets | Request started: POST /login
+2026-12-19 12:48:15,111 | INFO | support_tickets | User logged in successfully: user_id=1 role=admin
+2026-12-19 12:48:15,112 | INFO | support_tickets | Request completed: POST /login status=200 duration_ms=226.96
+2026-12-19 12:48:16,117 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:16,118 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=1.52
+2026-12-19 12:48:16,138 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:16,141 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=2.80
+2026-12-19 12:48:16,367 | INFO | support_tickets | Request started: GET /admin/dashboard
+2026-12-19 12:48:16,371 | INFO | support_tickets | Admin dashboard accessed: admin_id=1
+2026-12-19 12:48:16,371 | INFO | support_tickets | Request completed: GET /admin/dashboard status=200 duration_ms=3.94
+2026-12-19 12:48:17,292 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:17,293 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.96
+2026-12-19 12:48:17,310 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:17,311 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.75
+2026-12-19 12:48:17,553 | INFO | support_tickets | Request started: GET /admin/users
+2026-12-19 12:48:17,565 | INFO | support_tickets | Admin retrieved users: admin_id=1 count=3
+2026-12-19 12:48:17,566 | INFO | support_tickets | Request completed: GET /admin/users status=200 duration_ms=12.76
+2026-12-19 12:48:18,503 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:18,505 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=2.42
+2026-12-19 12:48:18,540 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:18,541 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=1.38
+2026-12-19 12:48:18,821 | INFO | support_tickets | Request started: GET /admin/tickets
+2026-12-19 12:48:18,834 | INFO | support_tickets | Admin retrieved all tickets: admin_id=1 count=2
+2026-12-19 12:48:18,835 | INFO | support_tickets | Request completed: GET /admin/tickets status=200 duration_ms=14.60
+2026-12-19 12:48:19,778 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:19,788 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=9.66
+2026-12-19 12:48:19,821 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:19,824 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=2.80
+2026-12-19 12:48:20,119 | INFO | support_tickets | Request started: PATCH /admin/tickets/2
+2026-12-19 12:48:20,133 | INFO | support_tickets | Ticket cache invalidated: key=tickets:user:2 existed=False
+2026-12-19 12:48:20,133 | INFO | support_tickets | Administrator updated ticket: admin_id=1 ticket_id=2 changes={'status': 'In Progress'}
+2026-12-19 12:48:20,133 | INFO | support_tickets | Request completed: PATCH /admin/tickets/2 status=200 duration_ms=14.20
+2026-12-19 12:48:21,102 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:21,103 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=1.79
+2026-12-19 12:48:21,127 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:21,128 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.66
+2026-12-19 12:48:21,404 | INFO | support_tickets | Request started: PATCH /admin/tickets/2
+2026-12-19 12:48:21,419 | INFO | support_tickets | Ticket cache invalidated: key=tickets:user:2 existed=False
+2026-12-19 12:48:21,419 | INFO | support_tickets | Administrator updated ticket: admin_id=1 ticket_id=2 changes={'priority': 'High'}
+2026-12-19 12:48:21,420 | INFO | support_tickets | Request completed: PATCH /admin/tickets/2 status=200 duration_ms=16.11
+2026-12-19 12:48:22,416 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:22,418 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=1.69
+2026-12-19 12:48:22,445 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:22,448 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=3.98
+2026-12-19 12:48:22,690 | INFO | support_tickets | Request started: DELETE /tickets/3
+2026-12-19 12:48:22,700 | INFO | support_tickets | Ticket cache invalidated: key=tickets:user:3 existed=False
+2026-12-19 12:48:22,701 | INFO | support_tickets | Ticket deleted: ticket_id=3 user_id=1
+2026-12-19 12:48:22,701 | INFO | support_tickets | Request completed: DELETE /tickets/3 status=200 duration_ms=10.67
+2026-12-19 12:48:23,654 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:23,655 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.48
+2026-12-19 12:48:23,672 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:23,673 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=1.28
+2026-12-19 12:48:23,900 | INFO | support_tickets | Request started: POST /logout
+2026-12-19 12:48:23,901 | INFO | support_tickets | User logged out: user_id=1
+2026-12-19 12:48:23,901 | INFO | support_tickets | Request completed: POST /logout status=200 duration_ms=0.89
+2026-12-19 12:48:25,957 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:25,958 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.78
+2026-12-19 12:48:25,965 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:25,965 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.41
+2026-12-19 12:48:26,003 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:26,019 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=16.07
+2026-12-19 12:48:26,268 | INFO | support_tickets | Request started: POST /login
+2026-12-19 12:48:26,492 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
+2026-12-19 12:48:26,493 | INFO | support_tickets | Request completed: POST /login status=200 duration_ms=224.29
+2026-12-19 12:48:27,371 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:27,372 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=1.01
+2026-12-19 12:48:27,400 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:27,404 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=4.32
+2026-12-19 12:48:27,635 | INFO | support_tickets | Request started: POST /tickets
+2026-12-19 12:48:27,638 | ERROR | support_tickets | Database operation failed: POST /tickets
 Traceback (most recent call last):
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
     await app(scope, receive, sender)
@@ -74,7 +365,7 @@ Traceback (most recent call last):
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
     return function(**arguments)
            ^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 229, in create_ticket
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 249, in create_ticket
     ticket = crud.create_ticket(db, user.id, payload.model_dump(mode="json"))
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/fault_injection_server.py", line 29, in fail
@@ -82,8 +373,23 @@ Traceback (most recent call last):
 sqlalchemy.exc.OperationalError: (builtins.Exception) simulated database failure
 [SQL: INSERT INTO support_tickets]
 (Background on this error at: https://sqlalche.me/e/21/e3q8)
-2026-12-19 12:25:33,026 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
-2026-12-19 12:25:34,169 | ERROR | support_tickets | Database operation failed: GET /tickets
+2026-12-19 12:48:27,646 | INFO | support_tickets | Request completed: POST /tickets status=500 duration_ms=10.61
+2026-12-19 12:48:29,342 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:29,342 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.39
+2026-12-19 12:48:29,346 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:29,347 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.93
+2026-12-19 12:48:29,379 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:29,396 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=16.92
+2026-12-19 12:48:29,651 | INFO | support_tickets | Request started: POST /login
+2026-12-19 12:48:29,885 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
+2026-12-19 12:48:29,886 | INFO | support_tickets | Request completed: POST /login status=200 duration_ms=234.93
+2026-12-19 12:48:30,754 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:30,755 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.60
+2026-12-19 12:48:30,786 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:30,787 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.59
+2026-12-19 12:48:31,001 | INFO | support_tickets | Request started: GET /tickets
+2026-12-19 12:48:31,003 | INFO | support_tickets | Ticket cache miss: key=tickets:user:2
+2026-12-19 12:48:31,004 | ERROR | support_tickets | Database operation failed: GET /tickets
 Traceback (most recent call last):
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
     await app(scope, receive, sender)
@@ -111,7 +417,7 @@ Traceback (most recent call last):
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
     return function(**arguments)
            ^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 243, in list_tickets
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 263, in list_tickets
     tickets = crud.list_tickets_by_user(db, user.id)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/fault_injection_server.py", line 29, in fail
@@ -119,15 +425,30 @@ Traceback (most recent call last):
 sqlalchemy.exc.OperationalError: (builtins.Exception) simulated database failure
 [SQL: SELECT FROM support_tickets]
 (Background on this error at: https://sqlalche.me/e/21/e3q8)
-2026-12-19 12:25:36,268 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
-2026-12-19 12:25:37,456 | ERROR | support_tickets | Unexpected application exception: PUT /tickets/2
+2026-12-19 12:48:31,005 | INFO | support_tickets | Request completed: GET /tickets status=500 duration_ms=4.28
+2026-12-19 12:48:32,636 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:32,637 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.81
+2026-12-19 12:48:32,641 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:32,642 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.57
+2026-12-19 12:48:32,671 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:32,688 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=16.94
+2026-12-19 12:48:32,934 | INFO | support_tickets | Request started: POST /login
+2026-12-19 12:48:33,158 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
+2026-12-19 12:48:33,158 | INFO | support_tickets | Request completed: POST /login status=200 duration_ms=224.53
+2026-12-19 12:48:34,034 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:34,035 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.65
+2026-12-19 12:48:34,071 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:34,072 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=1.40
+2026-12-19 12:48:34,335 | INFO | support_tickets | Request started: PUT /tickets/2
+2026-12-19 12:48:34,338 | ERROR | support_tickets | Request failed before a response: PUT /tickets/2
 Traceback (most recent call last):
-  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
-    await self.app(scope, receive, _send)
-  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
-    await self.app(scope, receive, send)
-  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
-    await self.app(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 66, in log_request_lifecycle
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/sessions.py", line 92, in __call__
     await self.app(scope, receive, send_wrapper)
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
@@ -176,14 +497,13 @@ Traceback (most recent call last):
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
     return function(**arguments)
            ^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 265, in replace_ticket
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 285, in replace_ticket
     ticket = crud.update_ticket(db, ticket, payload.model_dump(mode="json"))
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/fault_injection_server.py", line 29, in fail
     raise exc_factory()
 RuntimeError: simulated unexpected failure
-2026-12-19 12:25:39,662 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
-2026-12-19 12:25:40,826 | ERROR | support_tickets | Unexpected application exception: DELETE /tickets/2
+2026-12-19 12:48:34,342 | ERROR | support_tickets | Unexpected application exception: PUT /tickets/2
 Traceback (most recent call last):
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
     await self.app(scope, receive, _send)
@@ -191,6 +511,16 @@ Traceback (most recent call last):
     await self.app(scope, receive, send)
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
     await self.app(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 66, in log_request_lifecycle
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/sessions.py", line 92, in __call__
     await self.app(scope, receive, send_wrapper)
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
@@ -239,13 +569,89 @@ Traceback (most recent call last):
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
     return function(**arguments)
            ^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 289, in delete_ticket
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 285, in replace_ticket
+    ticket = crud.update_ticket(db, ticket, payload.model_dump(mode="json"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/fault_injection_server.py", line 29, in fail
+    raise exc_factory()
+RuntimeError: simulated unexpected failure
+2026-12-19 12:48:36,019 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:36,020 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.77
+2026-12-19 12:48:36,027 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:36,028 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.56
+2026-12-19 12:48:36,065 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:36,086 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=20.06
+2026-12-19 12:48:36,317 | INFO | support_tickets | Request started: POST /login
+2026-12-19 12:48:36,542 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
+2026-12-19 12:48:36,543 | INFO | support_tickets | Request completed: POST /login status=200 duration_ms=225.23
+2026-12-19 12:48:37,419 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:37,420 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=1.33
+2026-12-19 12:48:37,455 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:37,456 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.84
+2026-12-19 12:48:37,687 | INFO | support_tickets | Request started: DELETE /tickets/2
+2026-12-19 12:48:37,691 | ERROR | support_tickets | Request failed before a response: DELETE /tickets/2
+Traceback (most recent call last):
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 66, in log_request_lifecycle
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1381, in handle
+    await super().handle(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 309, in delete_ticket
     crud.delete_ticket(db, ticket)
   File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/fault_injection_server.py", line 29, in fail
     raise exc_factory()
 RuntimeError: simulated unexpected failure
-2026-12-19 12:25:43,072 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
-2026-12-19 12:25:44,198 | ERROR | support_tickets | Unexpected application exception: GET /tickets/2
+2026-12-19 12:48:37,693 | ERROR | support_tickets | Unexpected application exception: DELETE /tickets/2
 Traceback (most recent call last):
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
     await self.app(scope, receive, _send)
@@ -253,6 +659,16 @@ Traceback (most recent call last):
     await self.app(scope, receive, send)
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
     await self.app(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 66, in log_request_lifecycle
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/sessions.py", line 92, in __call__
     await self.app(scope, receive, send_wrapper)
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
@@ -301,10 +717,86 @@ Traceback (most recent call last):
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
     return function(**arguments)
            ^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 252, in get_ticket
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 309, in delete_ticket
+    crud.delete_ticket(db, ticket)
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/fault_injection_server.py", line 29, in fail
+    raise exc_factory()
+RuntimeError: simulated unexpected failure
+2026-12-19 12:48:39,357 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:39,358 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.68
+2026-12-19 12:48:39,362 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:39,362 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.60
+2026-12-19 12:48:39,396 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:39,414 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=17.87
+2026-12-19 12:48:39,650 | INFO | support_tickets | Request started: POST /login
+2026-12-19 12:48:39,883 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
+2026-12-19 12:48:39,884 | INFO | support_tickets | Request completed: POST /login status=200 duration_ms=233.71
+2026-12-19 12:48:40,750 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:40,750 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.68
+2026-12-19 12:48:40,788 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:40,790 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=2.05
+2026-12-19 12:48:41,056 | INFO | support_tickets | Request started: GET /tickets/2
+2026-12-19 12:48:41,061 | ERROR | support_tickets | Request failed before a response: GET /tickets/2
+Traceback (most recent call last):
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 66, in log_request_lifecycle
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1381, in handle
+    await super().handle(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 272, in get_ticket
     ticket = get_ticket_or_error(db, ticket_id, user)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 112, in get_ticket_or_error
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 132, in get_ticket_or_error
     ticket = crud.get_ticket(db, ticket_id)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/crud.py", line 49, in get_ticket
@@ -322,8 +814,108 @@ Traceback (most recent call last):
   File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/fault_injection_server.py", line 53, in get
     raise ValueError("mocked dependency failure")
 ValueError: mocked dependency failure
-2026-12-19 12:25:46,515 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
-2026-12-19 12:25:47,646 | ERROR | support_tickets | Database operation failed: GET /dashboard
+2026-12-19 12:48:41,067 | ERROR | support_tickets | Unexpected application exception: GET /tickets/2
+Traceback (most recent call last):
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 66, in log_request_lifecycle
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/sessions.py", line 92, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1381, in handle
+    await super().handle(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 390, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 272, in get_ticket
+    ticket = get_ticket_or_error(db, ticket_id, user)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/main.py", line 132, in get_ticket_or_error
+    ticket = crud.get_ticket(db, ticket_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/crud.py", line 49, in get_ticket
+    return db.get(SupportTicket, ticket_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/unittest/mock.py", line 1204, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kabirsharma/Desktop/graded-6-1/SupportTicketManagement/fault_injection_server.py", line 53, in get
+    raise ValueError("mocked dependency failure")
+ValueError: mocked dependency failure
+2026-12-19 12:48:42,728 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:42,729 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.74
+2026-12-19 12:48:42,737 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:42,737 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.56
+2026-12-19 12:48:42,767 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:42,783 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=15.76
+2026-12-19 12:48:43,018 | INFO | support_tickets | Request started: POST /login
+2026-12-19 12:48:43,251 | INFO | support_tickets | User logged in successfully: user_id=2 role=user
+2026-12-19 12:48:43,252 | INFO | support_tickets | Request completed: POST /login status=200 duration_ms=234.06
+2026-12-19 12:48:44,122 | INFO | support_tickets | Request started: GET /docs
+2026-12-19 12:48:44,123 | INFO | support_tickets | Request completed: GET /docs status=200 duration_ms=0.83
+2026-12-19 12:48:44,158 | INFO | support_tickets | Request started: GET /openapi.json
+2026-12-19 12:48:44,158 | INFO | support_tickets | Request completed: GET /openapi.json status=200 duration_ms=0.74
+2026-12-19 12:48:44,384 | INFO | support_tickets | Request started: GET /dashboard
+2026-12-19 12:48:44,385 | ERROR | support_tickets | Database operation failed: GET /dashboard
 Traceback (most recent call last):
   File "/Users/kabirsharma/Desktop/graded-6-1/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
     await app(scope, receive, sender)
@@ -374,3 +966,4 @@ Traceback (most recent call last):
 sqlalchemy.exc.OperationalError: (builtins.Exception) simulated database failure
 [SQL: SELECT 1]
 (Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-19 12:48:44,390 | INFO | support_tickets | Request completed: GET /dashboard status=500 duration_ms=5.63

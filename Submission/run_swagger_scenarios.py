@@ -23,7 +23,8 @@ SHOTS = OUT / "Swagger_Screenshots"
 LOG = APP / "logs" / "application.log"
 DB = APP / "support_tickets.db"
 PY = sys.executable
-DOCS = "http://127.0.0.1:8000/docs"
+PORT = int(os.getenv("EVIDENCE_PORT", "8000"))
+DOCS = f"http://127.0.0.1:{PORT}/docs"
 
 ENV = {
     **os.environ,
@@ -49,12 +50,19 @@ server = None
 def start_server(args, extra_env=None):
     global server
     stop_server()
-    env = {**ENV, **(extra_env or {})}
+    env = {**ENV, "LOG_FILE": str(LOG), "EVIDENCE_PORT": str(PORT), **(extra_env or {})}
+    args = [str(PY), *args]
+    if "uvicorn" in args:
+        args.extend(["--port", str(PORT)])
     server = subprocess.Popen(
-        [str(PY), *args], cwd=APP, env=env,
+        args, cwd=APP, env=env,
         stdout=open(OUT / "server_stdout.txt", "a"), stderr=subprocess.STDOUT,
     )
     for _ in range(60):
+        if server.poll() is not None:
+            raise RuntimeError(
+                f"server exited with code {server.returncode}; inspect {OUT / 'server_stdout.txt'}"
+            )
         try:
             urllib.request.urlopen(DOCS, timeout=1)
             return

@@ -361,6 +361,17 @@ def test_ticket_list_is_cached_and_invalidated(user_client, monkeypatch):
     assert len(calls) == 4
 
 
+def test_request_lifecycle_and_cache_operations_are_logged(user_client, caplog):
+    response = user_client.get("/tickets")
+
+    assert response.status_code == 200
+    messages = [record.getMessage() for record in caplog.records]
+    assert any("Request started: GET /tickets" in message for message in messages)
+    assert any("Request completed: GET /tickets status=200" in message for message in messages)
+    assert any("Ticket cache miss: key=tickets:user:" in message for message in messages)
+    assert any("Ticket cache populated: key=tickets:user:" in message for message in messages)
+
+
 def test_cache_is_per_user(user_client, second_user_client):
     create_ticket(user_client, title="Mine")
     assert [t["title"] for t in user_client.get("/tickets").json()] == ["Mine"]

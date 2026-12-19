@@ -1,5 +1,6 @@
 import os
 from contextlib import asynccontextmanager
+from time import perf_counter
 
 from fastapi import Depends, FastAPI, HTTPException, Request, status
 from fastapi.exceptions import RequestValidationError
@@ -56,6 +57,25 @@ app.add_middleware(SessionMiddleware, secret_key=SESSION_SECRET, max_age=3600, s
 
 
 # ---------- Exception handlers (each failure is logged, clients only get safe messages) ----------
+
+@app.middleware("http")
+async def log_request_lifecycle(request: Request, call_next):
+    started = perf_counter()
+    logger.info("Request started: %s %s", request.method, request.url.path)
+    try:
+        response = await call_next(request)
+    except Exception:
+        logger.exception("Request failed before a response: %s %s", request.method, request.url.path)
+        raise
+    elapsed_ms = (perf_counter() - started) * 1000
+    logger.info(
+        "Request completed: %s %s status=%s duration_ms=%.2f",
+        request.method,
+        request.url.path,
+        response.status_code,
+        elapsed_ms,
+    )
+    return response
 
 @app.exception_handler(RequestValidationError)
 async def validation_error_handler(request: Request, exc: RequestValidationError):
