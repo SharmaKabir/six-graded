@@ -33,6 +33,8 @@ Exactly two tables: `users` and `support_tickets`. One user has many tickets (`U
 
 ## Setup
 
+Use Python 3.10 or newer. Python 3.10 installs compatible versions of FastAPI, Starlette, Uvicorn and SQLAlchemy. For ZIP-specific setup and evidence details, see the README in the parent folder.
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -99,6 +101,8 @@ pytest -v
 Tests use an in-memory SQLite database and write logs to a temporary file, so the real database and `logs/application.log` are untouched. `tests/test_tickets.py` covers the API scenarios (P/N), caching and log hygiene; `tests/test_mocking.py` replaces the database session dependency (`get_db`) and the authenticated user (`get_current_user`) with `MagicMock`s through `app.dependency_overrides`, so no real database is involved, and covers mocked GET, 404, POST and the exception scenarios E01–E06.
 
 ## Regenerating the submission evidence
+
+These commands require the original repository layout; the ZIP places the evidence scripts in the parent folder and is intended for running the application and reviewing the existing evidence.
 
 ```bash
 pip install playwright && playwright install chromium

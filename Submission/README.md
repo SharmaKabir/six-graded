@@ -4,18 +4,34 @@ A REST API built with FastAPI. Registered users raise and track support tickets;
 
 ## Quick start (unzip and run)
 
-Requires Python 3.10+ (developed on 3.12). From the unzipped folder:
+Requires Python 3.10 or newer (tested on 3.10 and 3.12). From the unzipped folder on macOS or Linux:
 
 ```bash
 cd SourceCode
 python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install -r requirements.txt
 
-export SESSION_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"   # Windows: set SESSION_SECRET=any-long-random-text
-ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='Admin@12345' python seed_admin.py          # one-off administrator setup
+export SESSION_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='Admin@12345' python seed_admin.py
 uvicorn main:app
 ```
+
+On Windows, use PowerShell:
+
+```powershell
+cd SourceCode
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+$env:SESSION_SECRET = python -c "import secrets; print(secrets.token_urlsafe(32))"
+$env:ADMIN_EMAIL = "admin@example.com"
+$env:ADMIN_PASSWORD = "Admin@12345"
+python seed_admin.py
+uvicorn main:app
+```
+
+The credentials above are examples for local evaluation only. The session secret is generated at runtime.
 
 Then open **http://127.0.0.1:8000/docs**.
 
@@ -32,10 +48,13 @@ Run the tests (same terminal, server stopped): `pytest -v`
 | --- | --- |
 | `SourceCode/` | Complete application, `tests/` (Pytest + MagicMock), `requirements.txt` |
 | `Swagger_Screenshots/Positive`, `Negative`, `Exceptions` | One screenshot per scenario (P01–P17, N01–N18, E01–E06) showing endpoint, request, response and status |
-| `Pytest_Results/` | `pytest_output.txt` and `Pytest_Execution.png` (83 passed) |
+| `Pytest_Results/` | Python 3.12 output and a browser-rendered screenshot, plus `pytest_python310.txt` (83 passed on each version) |
 | `Logs/application.log` | Log written by the application while the scenarios were executed |
 | `Scenario_Verification_Sheet.md` | Scenario → screenshot → log entry table for every scenario |
-| `scenario_results.json`, `run_swagger_scenarios.py`, `build_evidence.py` | Output and scripts of the browser run that produced the screenshots and the sheet (not needed to run the app) |
+| `scenario_results.json`, `run_swagger_scenarios.py`, `build_evidence.py` | Output and scripts of the automated browser run that produced the screenshots and sheet (not needed to run the app) |
+
+The Swagger screenshots and logs are from actual requests driven by browser automation, not a manual session. The Pytest screenshot is a browser rendering of the actual saved test output, rather than a terminal capture.
+The log also includes later automated HTTP checks of Swagger and unauthenticated dashboard access.
 
 Git repository: https://github.com/SharmaKabir/six-graded (code and evidence commit `8702166`).
 

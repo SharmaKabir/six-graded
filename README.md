@@ -33,6 +33,8 @@ Exactly two tables: `users` and `support_tickets`. One user has many tickets (`U
 
 ## Setup
 
+Use Python 3.10 or newer. Python 3.10 installs compatible versions of FastAPI, Starlette, Uvicorn and SQLAlchemy.
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
