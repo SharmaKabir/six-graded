@@ -10,13 +10,13 @@ collecting ... collected 82 items
 tests/test_mocking.py::test_mock_get_ticket_success PASSED               [  1%]
 tests/test_mocking.py::test_mock_get_ticket_not_found PASSED             [  2%]
 tests/test_mocking.py::test_mock_post_ticket_created PASSED              [  3%]
-tests/test_mocking.py::test_mock_list_uses_cache_and_avoids_repository PASSED [  4%]
+tests/test_mocking.py::test_mock_list_uses_cache_and_avoids_database PASSED [  4%]
 tests/test_mocking.py::test_mock_exception_database_error_on_create PASSED [  6%]
 tests/test_mocking.py::test_mock_exception_database_error_on_retrieval PASSED [  7%]
 tests/test_mocking.py::test_mock_exception_unexpected_on_update PASSED   [  8%]
 tests/test_mocking.py::test_mock_exception_unexpected_on_delete PASSED   [  9%]
 tests/test_mocking.py::test_mock_exception_failed_update_does_not_invalidate_cache PASSED [ 10%]
-tests/test_mocking.py::test_mock_exception_repository_raises_arbitrary_error PASSED [ 12%]
+tests/test_mocking.py::test_mock_exception_dependency_raises_arbitrary_error PASSED [ 12%]
 tests/test_mocking.py::test_mock_exception_db_session_dependency_fails PASSED [ 13%]
 tests/test_mocking.py::test_unexpected_exception_outside_endpoint_uses_global_handler PASSED [ 14%]
 tests/test_tickets.py::test_register_success_hides_password PASSED       [ 15%]
@@ -96,4 +96,4 @@ tests/test_tickets.py::test_seed_demo_users_is_idempotent_and_resets_passwords P
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 82 passed, 1 warning in 1.16s =========================
+======================== 82 passed, 1 warning in 1.09s =========================
