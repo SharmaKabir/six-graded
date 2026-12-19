@@ -2,6 +2,45 @@
 
 A REST API built with FastAPI. Registered users raise and track support tickets; administrators manage all users and tickets. Authentication is session based (Starlette `SessionMiddleware`, no JWT).
 
+## Quick start (unzip and run)
+
+Requires Python 3.10+ (developed on 3.12). From the unzipped folder:
+
+```bash
+cd SourceCode
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+export SESSION_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"   # Windows: set SESSION_SECRET=any-long-random-text
+ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='Admin@12345' python seed_admin.py          # one-off administrator setup
+uvicorn main:app
+```
+
+Then open **http://127.0.0.1:8000/docs**.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Administrator (created by `seed_admin.py` above) | `admin@example.com` | `Admin@12345` |
+| Normal user | register through `POST /register` | any password of 8–72 characters |
+
+Run the tests (same terminal, server stopped): `pytest -v`
+
+## What is in this submission
+
+| Path | Content |
+| --- | --- |
+| `SourceCode/` | Complete application, `tests/` (Pytest + MagicMock), `requirements.txt` |
+| `Swagger_Screenshots/Positive`, `Negative`, `Exceptions` | One screenshot per scenario (P01–P17, N01–N18, E01–E06) showing endpoint, request, response and status |
+| `Pytest_Results/` | `pytest_output.txt` and `Pytest_Execution.png` (83 passed) |
+| `Logs/application.log` | Log written by the application while the scenarios were executed |
+| `Scenario_Verification_Sheet.md` | Scenario → screenshot → log entry table for every scenario |
+| `scenario_results.json`, `run_swagger_scenarios.py`, `build_evidence.py` | Output and scripts of the browser run that produced the screenshots and the sheet (not needed to run the app) |
+
+Git repository: https://github.com/SharmaKabir/six-graded (code and evidence commit `8702166`).
+
+The sections below describe the application itself; the file paths refer to the contents of `SourceCode/`.
+
 ## Technologies
 
 FastAPI · SQLite · SQLAlchemy 2 · Pydantic v2 · Starlette SessionMiddleware · bcrypt (password hashing) · built-in `logging` · in-memory dict cache with TTL · Pytest + `unittest.mock.MagicMock` · Swagger UI
@@ -25,7 +64,7 @@ SupportTicketManagement/
 └── Submission/        # Swagger screenshots, Pytest results, application log, scenario sheet
 ```
 
-Run all commands from the repository root (the folder containing `main.py`).
+Run all commands below from `SourceCode/` (the folder containing `main.py`).
 
 ## Database relationship
 
@@ -98,7 +137,9 @@ pytest -v
 
 Tests use an in-memory SQLite database and write logs to a temporary file, so the real database and `logs/application.log` are untouched. `tests/test_tickets.py` covers the API scenarios (P/N), caching and log hygiene; `tests/test_mocking.py` replaces the database session dependency (`get_db`) and the authenticated user (`get_current_user`) with `MagicMock`s through `app.dependency_overrides`, so no real database is involved, and covers mocked GET, 404, POST and the exception scenarios E01–E06.
 
-## Regenerating the submission evidence
+## Regenerating the submission evidence (optional)
+
+The scripts live in the original repository layout (`SupportTicketManagement/Submission/`), not in this zip layout:
 
 ```bash
 pip install playwright && playwright install chromium
@@ -106,7 +147,7 @@ python Submission/run_swagger_scenarios.py   # executes P/N/E scenarios in Swagg
 python Submission/build_evidence.py          # pytest output + screenshot, verification sheet, log and source copy
 ```
 
-Port 8000 must be free. The runner drives a real browser against the running app and records, for each scenario, the log line the app wrote.
+Port 8000 must be free (or set `EVIDENCE_PORT`). The runner drives a real browser against the running app and records, for each scenario, the log line the app wrote.
 
 ## Exception scenarios (E01-E06) through Swagger
 
